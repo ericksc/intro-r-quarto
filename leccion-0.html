@@ -188,6 +188,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#qué-es-tibbletribble" id="toc-qué-es-tibbletribble" class="nav-link" data-scroll-target="#qué-es-tibbletribble">¿Qué es <code>tibble::tribble()</code>?</a></li>
   <li><a href="#ahora-sí-trabajen-con-la-tabla-de-la-feria" id="toc-ahora-sí-trabajen-con-la-tabla-de-la-feria" class="nav-link" data-scroll-target="#ahora-sí-trabajen-con-la-tabla-de-la-feria">Ahora sí, trabajen con la tabla de la feria</a></li>
+  <li><a href="#datos-feria-videojuegos" id="toc-datos-feria-videojuegos" class="nav-link" data-scroll-target="#datos-feria-videojuegos">Datos de la feria</a></li>
   </ul></li>
   <li><a href="#clase-3-práctica-de-10-minutos.-qué-cambia-si-exigimos-partidas-de-20-minutos" id="toc-clase-3-práctica-de-10-minutos.-qué-cambia-si-exigimos-partidas-de-20-minutos" class="nav-link" data-scroll-target="#clase-3-práctica-de-10-minutos.-qué-cambia-si-exigimos-partidas-de-20-minutos">Clase 3 · Práctica de 10 minutos. ¿Qué cambia si exigimos partidas de 20 minutos?</a></li>
   <li><a href="#tarea-consumo-de-combustible-de-vehículos" id="toc-tarea-consumo-de-combustible-de-vehículos" class="nav-link" data-scroll-target="#tarea-consumo-de-combustible-de-vehículos">Clase 3 · Prueba corta II</a>
@@ -635,6 +636,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>10 minutos.</strong> A partir de esas partidas, creen <code>puntos_por_minuto = puntos / minutos</code>. Resuman por género con número de partidas y promedio de puntos por minuto. Conserven géneros con dos o más partidas elegibles y ordenen por el promedio.</li>
 <li><strong>3 minutos.</strong> Expliquen por qué Acción puede aparecer en la tabla filtrada de partidas y desaparecer del resumen final. Comparen el resultado con otra pareja.</li>
 </ol>
+</section>
+<section id="datos-feria-videojuegos" class="level3">
+<h3 class="anchored" data-anchor-id="datos-feria-videojuegos">Datos de la feria</h3>
+<p>Este bloque crea <code>juegos</code> con 10 partidas inventadas para la clase. Cada fila tiene el nombre del juego, el género, el día, la duración en minutos y el puntaje.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>juegos <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>juego,       <span class="sc">~</span>genero,   <span class="sc">~</span>dia,      <span class="sc">~</span>minutos, <span class="sc">~</span>puntos,</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Órbita"</span>,     <span class="st">"Carrera"</span>, <span class="st">"Viernes"</span>,       <span class="dv">12</span>,     <span class="dv">150</span>,</span>
@@ -654,8 +659,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="clase-3-práctica-de-10-minutos.-qué-cambia-si-exigimos-partidas-de-20-minutos" class="level2">
 <h2 class="anchored" data-anchor-id="clase-3-práctica-de-10-minutos.-qué-cambia-si-exigimos-partidas-de-20-minutos">Clase 3 · Práctica de 10 minutos. ¿Qué cambia si exigimos partidas de 20 minutos?</h2>
-<p><strong>En parejas, del minuto 125 al 135.</strong> Usen la tabla <code>juegos</code> de la feria.</p>
-<p><a href="practica-breve-3.R" download="practica-breve-3.R">Descargar en R la práctica de la clase 3</a>.</p>
+<p><strong>En parejas, del minuto 125 al 135.</strong> Usen <code>juegos</code>, la tabla que se crea en el bloque <a href="#datos-feria-videojuegos">Datos de la feria</a>. Si todavía no tienen la tabla en R, corran primero ese bloque.</p>
 <ol type="1">
 <li><strong>2 min.</strong> Revisen <code>juegos</code>. Identifiquen las columnas de día, duración y puntos.</li>
 <li><strong>3 min.</strong> Filtren partidas del sábado de al menos 20 minutos con puntos registrados.</li>
@@ -667,12 +671,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="tarea-consumo-de-combustible-de-vehículos" class="level2">
 <h2 class="anchored" data-anchor-id="tarea-consumo-de-combustible-de-vehículos">Clase 3 · Prueba corta II</h2>
 <p><strong>Consumo de combustible de vehículos</strong></p>
-<p><a href="tarea-3.R" download="tarea-3.R">Descargar plantilla en R. Prueba corta II</a></p>
-<p><strong>Tiempo estimado: 45–60 minutos.</strong> Use <code>ggplot2::mpg</code>. Cada fila es un registro de un vehículo en el conjunto de datos. <code>hwy</code> es el rendimiento en carretera en millas por galón, <code>class</code> es la clase del vehículo y <code>year</code> es el año.</p>
+<p><strong>Tiempo estimado: 45–60 minutos.</strong> La tabla <code>mpg</code> viene incluida en el paquete <code>ggplot2</code>. Corré estas líneas para cargar <code>dplyr</code> y guardar la tabla con el nombre <code>autos</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>autos <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span>mpg</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(autos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Cada fila es un registro de un vehículo. <code>hwy</code> es el rendimiento en carretera en millas por galón, <code>class</code> es la clase del vehículo y <code>year</code> es el año. En el problema 1 vas a guardar el resultado del filtro como <code>autos_2008</code>.</p>
 <section id="problema-1.-qué-clase-rinde-más-en-carretera" class="level3">
 <h3 class="anchored" data-anchor-id="problema-1.-qué-clase-rinde-más-en-carretera">Problema 1. ¿Qué clase rinde más en carretera?</h3>
 <ol type="1">
-<li>Filtre registros de <strong>2008</strong> de las clases <code>compact</code>, <code>midsize</code> y <code>suv</code>.</li>
+<li>Parta de <code>autos</code>, filtre los registros de <strong>2008</strong> de las clases <code>compact</code>, <code>midsize</code> y <code>suv</code>, y guarde el resultado como <code>autos_2008</code>.</li>
 <li>Seleccione fabricante, modelo, clase y rendimiento en carretera. Ordene por rendimiento de mayor a menor y muestre las cinco primeras filas. Desempate por fabricante y modelo.</li>
 <li>A partir de todos los registros filtrados en el paso 1, calcule por clase el número de registros, la media y la mediana de <code>hwy</code>. Conserve las clases con al menos 10 registros y ordene por media descendente.</li>
 <li>Muestre las dos tablas y escriba un párrafo que identifique la clase de mayor media y explique por qué el resumen usa el conjunto filtrado completo en lugar de las cinco primeras filas.</li>
@@ -689,7 +696,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="problema-3.-cómo-se-comparan-los-suv-de-1999-y-2008" class="level3">
 <h3 class="anchored" data-anchor-id="problema-3.-cómo-se-comparan-los-suv-de-1999-y-2008">Problema 3. ¿Cómo se comparan los SUV de 1999 y 2008?</h3>
-<p>Vuelva a la tabla completa <code>autos</code>. Quédese con los SUV de 1999 y 2008. Haga un resumen por año con el número de registros, el promedio y la mediana del rendimiento en carretera. Ordene por año.</p>
+<p>Para comparar 1999 y 2008, parta de <code>autos</code>, la tabla que cargó al inicio con <code>autos &lt;- ggplot2::mpg</code>. <code>autos_2008</code> solo tiene registros de 2008. Filtre los SUV de ambos años. Haga un resumen por año con el número de registros, el promedio y la mediana del rendimiento en carretera. Ordene por año.</p>
 <p>Guarde el resumen como <code>suv-por-anio.csv</code> con <code>write.csv()</code> y <code>row.names = FALSE</code>. En una oración, diga en cuál año fue mayor el promedio y por cuánto, aproximadamente. Indique la unidad.</p>
 <p>Entregue un solo archivo <code>.R</code> con los tres problemas, las tablas y sus interpretaciones, junto con el CSV del problema 3.</p>
 <table class="caption-top table">

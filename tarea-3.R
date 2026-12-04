@@ -5,7 +5,7 @@
 
 library(dplyr)
 
-# Datos iniciales
+# Datos iniciales. mpg viene en ggplot2. Guardamos la tabla completa como autos.
 autos <- ggplot2::mpg
 
 # Problema 1. Rendimiento en carretera por clase.
@@ -35,3 +35,4 @@ autos <- ggplot2::mpg
 # print(suv_por_anio)
 # write.csv(..., "suv-por-anio.csv", row.names = FALSE)
 # Interpretación: ...
+
