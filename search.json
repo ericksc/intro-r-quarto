@@ -448,6 +448,13 @@
     "text": "En parejas: ajustemos el mínimo por especie\nEn el resumen, permitan especies con dos estaturas registradas en vez de tres. Comparen las tablas y expliquen por qué ese filtro va después de calcular n()."
   },
   {
+    "objectID": "diapositivas-0.html#cómo-leemos-tibbletribble",
+    "href": "diapositivas-0.html#cómo-leemos-tibbletribble",
+    "title": "Clase 3. Primeros pasos con dplyr",
+    "section": "¿Cómo leemos tibble::tribble()?",
+    "text": "¿Cómo leemos tibble::tribble()?\njuegos_ejemplo &lt;- tibble::tribble(\n  ~juego,   ~minutos, ~puntos,\n  \"Órbita\",       12,     150,\n  \"Isla\",         25,     330\n)\n\njuegos_ejemplo\n\ntibble::tribble() usa la función tribble() del paquete tibble.\n~juego, ~minutos y ~puntos son los encabezados.\nEscribimos una partida por línea, con los datos en ese mismo orden.\n\nEn parejas. ¿Dónde pondrían NA si a Isla le faltara el puntaje?"
+  },
+  {
     "objectID": "diapositivas-0.html#en-parejas-feria-de-videojuegos",
     "href": "diapositivas-0.html#en-parejas-feria-de-videojuegos",
     "title": "Clase 3. Primeros pasos con dplyr",
@@ -532,6 +539,27 @@
     "text": "Clase 5 · Tarea opcional sobre los atrasos de vuelos\nDescargar en R: Retrasos de vuelos\nTiempo estimado: 40–50 minutos. Elija LGA o EWR. Compare por aerolínea el promedio y la mediana del retraso de salida, usando los vuelos con dato registrado, y conserve los grupos de al menos 100 vuelos. Entregue el script, una tabla con las cinco aerolíneas de mayor promedio y un párrafo que interprete el promedio y la mediana de la primera fila. Puede exportar la tabla con write.csv(tabla, \"retrasos.csv\", row.names = FALSE).\n\n\n\nCriterio\nPuntos\n\n\n\n\nFiltros y manejo de valores ausentes\n3\n\n\nTabla con conteo, promedio, mediana y orden correcto\n4\n\n\nInterpretación contextualizada\n3\n\n\nTotal\n10\n\n\n\nO’Reilly · Data Transformation"
   },
   {
+    "objectID": "trabajo-grupal-1.html",
+    "href": "trabajo-grupal-1.html",
+    "title": "Trabajo grupal I",
+    "section": "",
+    "text": "Logo de R\nÍndice general del curso"
+  },
+  {
+    "objectID": "trabajo-grupal-1.html#indicaciones",
+    "href": "trabajo-grupal-1.html#indicaciones",
+    "title": "Trabajo grupal I",
+    "section": "Indicaciones",
+    "text": "Indicaciones\nResuelvan el trabajo fuera de clase, en equipos de dos o tres. Entreguen un solo archivo .R con los nombres del equipo. Cada problema vale 10 puntos, para un total de 100."
+  },
+  {
+    "objectID": "trabajo-grupal-1.html#ejercicios",
+    "href": "trabajo-grupal-1.html#ejercicios",
+    "title": "Trabajo grupal I",
+    "section": "Ejercicios",
+    "text": "Ejercicios\n\nComparen dos recorridos. Usen c(20, 35, NA, 25) y c(15, 30, 40, NA), en minutos. Calculen el promedio de los datos conocidos y el número de datos que usaron en cada caso. Digan qué recorrido parece más corto.\nRevisen el efecto de un dato faltante. Cambien el NA del primer recorrido por cero en un vector nuevo. Comparen el promedio nuevo con el original e indiquen por qué conviene reportar el faltante.\nOrganicen los datos. Creen una lista con los dos recorridos, la unidad y la fuente “Datos simulados”. Extraigan el primer recorrido con [] y con [[]]. Comprueben cuál resultado pueden usar para calcular un promedio.\nComparen los días de venta. Armen una matriz por filas con c(2, 3, 4, 5, 1, 2). Las filas son lunes y martes, y las columnas son Café, Té y Pan. Usen los totales por fila y por columna para identificar el día y el producto con más unidades.\nActualicen una venta. Dos panes más se vendieron el martes. Cambien el último 2 del vector de la matriz por 4 y vuelvan a calcular los totales. Anoten qué total por día y qué total por producto cambió y en cuánto.\nCalculen los ingresos. Creen un data frame con los productos Café, Té, Pan y Café, unidades 2, 3, 4 y 1, y precios unitarios 1500, 1200, 900 y 1500 colones. Calculen el ingreso por fila y señalen cuáles filas comparten producto y precio, pero tienen ingresos distintos.\nFiltren las ventas grandes. Muestren solo el producto y el ingreso de las ventas con al menos tres unidades. Comparen el ingreso de estas filas con el ingreso de toda la tabla.\nComprueben la diferencia. Muestren las ventas con menos de tres unidades. Sumen sus ingresos y verifiquen si explican la diferencia del problema anterior. Escriban qué incluye cada total.\nCambien el umbral. Vuelvan a filtrar la tabla para conservar las ventas con al menos dos unidades. Indiquen cuál venta se incorpora y en cuánto cambia el ingreso observado en las filas seleccionadas.\nComparen dos medidas. Identifiquen la venta con mayor cantidad y todas las ventas que alcancen el mayor ingreso. Indiquen si la venta de mayor cantidad está entre ellas y expliquen cómo influye el precio unitario.\n\nVer el material en el sitio original."
+  },
+  {
     "objectID": "clase-3.html",
     "href": "clase-3.html",
     "title": "Clase 3. Primeros pasos con dplyr",
@@ -607,27 +635,6 @@
     "title": "Clase 3. Primeros pasos con dplyr",
     "section": "Clase 3 · Prueba corta II",
     "text": "Clase 3 · Prueba corta II\nConsumo de combustible de vehículos\nTiempo estimado: 45–60 minutos. La tabla mpg viene incluida en el paquete ggplot2. Corré estas líneas para cargar dplyr y guardar la tabla con el nombre autos.\nlibrary(dplyr)\nautos &lt;- ggplot2::mpg\nhead(autos)\nCada fila es un registro de un vehículo. hwy es el rendimiento en carretera en millas por galón, class es la clase del vehículo y year es el año. En el problema 1 vas a guardar el resultado del filtro como autos_2008.\n\nProblema 1. ¿Qué clase rinde más en carretera?\n\nParta de autos, filtre los registros de 2008 de las clases compact, midsize y suv, y guarde el resultado como autos_2008.\nSeleccione fabricante, modelo, clase y rendimiento en carretera. Ordene por rendimiento de mayor a menor y muestre las cinco primeras filas. Desempate por fabricante y modelo.\nA partir de todos los registros filtrados en el paso 1, calcule por clase el número de registros, la media y la mediana de hwy. Conserve las clases con al menos 10 registros y ordene por media descendente.\nMuestre las dos tablas y escriba un párrafo que identifique la clase de mayor media y explique por qué el resumen usa el conjunto filtrado completo en lugar de las cinco primeras filas.\n\n\n\nProblema 2. ¿Cuánto cambia el rendimiento entre ciudad y carretera?\nUse los mismos registros de 2008 del problema 1. La columna cty guarda el rendimiento en ciudad y hwy, el rendimiento en carretera. Las dos se miden en millas por galón.\n\nCon mutate(), calcule diferencia_mpg = hwy - cty.\nMuestre fabricante, modelo, rendimiento en ciudad, rendimiento en carretera y diferencia. Ordene de mayor a menor diferencia. Si hay empate, ordene por fabricante y modelo. Muestre las cinco primeras filas.\nIndique cuál es la mayor diferencia que encontró y explique qué significa para uno de los modelos que la tiene.\n\n\n\nProblema 3. ¿Cómo se comparan los SUV de 1999 y 2008?\nPara comparar 1999 y 2008, parta de autos, la tabla que cargó al inicio con autos &lt;- ggplot2::mpg. autos_2008 solo tiene registros de 2008. Filtre los SUV de ambos años. Haga un resumen por año con el número de registros, el promedio y la mediana del rendimiento en carretera. Ordene por año.\nGuarde el resumen como suv-por-anio.csv con write.csv() y row.names = FALSE. En una oración, diga en cuál año fue mayor el promedio y por cuánto, aproximadamente. Indique la unidad.\nEntregue un solo archivo .R con los tres problemas, las tablas y sus interpretaciones, junto con el CSV del problema 3.\n\n\n\n\n\n\n\nCriterio\nPuntos\n\n\n\n\nProblema 1. Filtro y cinco filas (1), resumen por clase (2), interpretación (1)\n4\n\n\nProblema 2. Cálculo de la diferencia (1), tabla ordenada (1), interpretación (1)\n3\n\n\nProblema 3. Resumen por año (1), archivo CSV (1), interpretación (1)\n3\n\n\nTotal\n10"
-  },
-  {
-    "objectID": "prueba-corta-1.html",
-    "href": "prueba-corta-1.html",
-    "title": "Prueba corta I",
-    "section": "",
-    "text": "Logo de R\nÍndice general del curso"
-  },
-  {
-    "objectID": "prueba-corta-1.html#indicaciones",
-    "href": "prueba-corta-1.html#indicaciones",
-    "title": "Prueba corta I",
-    "section": "Indicaciones",
-    "text": "Indicaciones\nResolvé esta evaluación de forma individual fuera de clase. Podés consultar tus scripts del curso. Abrí un script nuevo en RStudio y guardalo como prueba_corta_01.R. Escribí las respuestas en palabras en líneas que empiecen con #."
-  },
-  {
-    "objectID": "prueba-corta-1.html#ejercicios",
-    "href": "prueba-corta-1.html#ejercicios",
-    "title": "Prueba corta I",
-    "section": "Ejercicios",
-    "text": "Ejercicios\n\nCosto de una compra (2 puntos). Guardá 1800 como precio en colones y 4 como cantidad. Calculá el costo total.\nTipos de datos (2 puntos). Usá typeof() para comparar 1800, \"1800\" y FALSE. Explicá cuál representa un número, cuál texto y cuál un valor lógico.\nConversión (2 puntos). Convertí \"1800\" a número con as.numeric(). Comprobá el tipo del resultado y multiplicalo por 3.\nTiempos conocidos (2 puntos). Creá el vector c(25, NA, 35, 40). Mostrá cuántos tiempos tiene el vector, cuántos se conocen y cuál es el promedio de los conocidos, en minutos.\nQué significa el faltante (2 puntos). Creá otro vector con 0 en lugar de NA. Calculá el promedio y explicá por qué usar cero cambia la interpretación.\n\nAntes de entregar, guardá el archivo y comprobá que las instrucciones corran en orden.\nVer el material en el sitio original."
   },
   {
     "objectID": "clase-1.html",
@@ -756,25 +763,25 @@
     "text": "Evaluación fuera de clase\nTrabajo grupal I. Resuelvan los diez problemas en equipo fuera de clase.\nVer el material en el sitio original."
   },
   {
-    "objectID": "trabajo-grupal-1.html",
-    "href": "trabajo-grupal-1.html",
-    "title": "Trabajo grupal I",
+    "objectID": "prueba-corta-1.html",
+    "href": "prueba-corta-1.html",
+    "title": "Prueba corta I",
     "section": "",
     "text": "Logo de R\nÍndice general del curso"
   },
   {
-    "objectID": "trabajo-grupal-1.html#indicaciones",
-    "href": "trabajo-grupal-1.html#indicaciones",
-    "title": "Trabajo grupal I",
+    "objectID": "prueba-corta-1.html#indicaciones",
+    "href": "prueba-corta-1.html#indicaciones",
+    "title": "Prueba corta I",
     "section": "Indicaciones",
-    "text": "Indicaciones\nResuelvan el trabajo fuera de clase, en equipos de dos o tres. Entreguen un solo archivo .R con los nombres del equipo. Cada problema vale 10 puntos, para un total de 100."
+    "text": "Indicaciones\nResolvé esta evaluación de forma individual fuera de clase. Podés consultar tus scripts del curso. Abrí un script nuevo en RStudio y guardalo como prueba_corta_01.R. Escribí las respuestas en palabras en líneas que empiecen con #."
   },
   {
-    "objectID": "trabajo-grupal-1.html#ejercicios",
-    "href": "trabajo-grupal-1.html#ejercicios",
-    "title": "Trabajo grupal I",
+    "objectID": "prueba-corta-1.html#ejercicios",
+    "href": "prueba-corta-1.html#ejercicios",
+    "title": "Prueba corta I",
     "section": "Ejercicios",
-    "text": "Ejercicios\n\nComparen dos recorridos. Usen c(20, 35, NA, 25) y c(15, 30, 40, NA), en minutos. Calculen el promedio de los datos conocidos y el número de datos que usaron en cada caso. Digan qué recorrido parece más corto.\nRevisen el efecto de un dato faltante. Cambien el NA del primer recorrido por cero en un vector nuevo. Comparen el promedio nuevo con el original e indiquen por qué conviene reportar el faltante.\nOrganicen los datos. Creen una lista con los dos recorridos, la unidad y la fuente “Datos simulados”. Extraigan el primer recorrido con [] y con [[]]. Comprueben cuál resultado pueden usar para calcular un promedio.\nComparen los días de venta. Armen una matriz por filas con c(2, 3, 4, 5, 1, 2). Las filas son lunes y martes, y las columnas son Café, Té y Pan. Usen los totales por fila y por columna para identificar el día y el producto con más unidades.\nActualicen una venta. Dos panes más se vendieron el martes. Cambien el último 2 del vector de la matriz por 4 y vuelvan a calcular los totales. Anoten qué total por día y qué total por producto cambió y en cuánto.\nCalculen los ingresos. Creen un data frame con los productos Café, Té, Pan y Café, unidades 2, 3, 4 y 1, y precios unitarios 1500, 1200, 900 y 1500 colones. Calculen el ingreso por fila y señalen cuáles filas comparten producto y precio, pero tienen ingresos distintos.\nFiltren las ventas grandes. Muestren solo el producto y el ingreso de las ventas con al menos tres unidades. Comparen el ingreso de estas filas con el ingreso de toda la tabla.\nComprueben la diferencia. Muestren las ventas con menos de tres unidades. Sumen sus ingresos y verifiquen si explican la diferencia del problema anterior. Escriban qué incluye cada total.\nCambien el umbral. Vuelvan a filtrar la tabla para conservar las ventas con al menos dos unidades. Indiquen cuál venta se incorpora y en cuánto cambia el ingreso observado en las filas seleccionadas.\nComparen dos medidas. Identifiquen la venta con mayor cantidad y todas las ventas que alcancen el mayor ingreso. Indiquen si la venta de mayor cantidad está entre ellas y expliquen cómo influye el precio unitario.\n\nVer el material en el sitio original."
+    "text": "Ejercicios\n\nCosto de una compra (2 puntos). Guardá 1800 como precio en colones y 4 como cantidad. Calculá el costo total.\nTipos de datos (2 puntos). Usá typeof() para comparar 1800, \"1800\" y FALSE. Explicá cuál representa un número, cuál texto y cuál un valor lógico.\nConversión (2 puntos). Convertí \"1800\" a número con as.numeric(). Comprobá el tipo del resultado y multiplicalo por 3.\nTiempos conocidos (2 puntos). Creá el vector c(25, NA, 35, 40). Mostrá cuántos tiempos tiene el vector, cuántos se conocen y cuál es el promedio de los conocidos, en minutos.\nQué significa el faltante (2 puntos). Creá otro vector con 0 en lugar de NA. Calculá el promedio y explicá por qué usar cero cambia la interpretación.\n\nAntes de entregar, guardá el archivo y comprobá que las instrucciones corran en orden.\nVer el material en el sitio original."
   },
   {
     "objectID": "leccion-1.html",
@@ -1328,12 +1335,5 @@
     "title": "Clase 2. Vectores, listas, matrices y data frames",
     "section": "Para después de clase",
     "text": "Para después de clase\n\nClase 2, con los ejemplos completos\nTrabajo grupal I, para resolver en equipos."
-  },
-  {
-    "objectID": "diapositivas-0.html#cómo-leemos-tibbletribble",
-    "href": "diapositivas-0.html#cómo-leemos-tibbletribble",
-    "title": "Clase 3. Primeros pasos con dplyr",
-    "section": "¿Cómo leemos tibble::tribble()?",
-    "text": "¿Cómo leemos tibble::tribble()?\njuegos_ejemplo &lt;- tibble::tribble(\n  ~juego,   ~minutos, ~puntos,\n  \"Órbita\",       12,     150,\n  \"Isla\",         25,     330\n)\n\njuegos_ejemplo\n\ntibble::tribble() usa la función tribble() del paquete tibble.\n~juego, ~minutos y ~puntos son los encabezados.\nEscribimos una partida por línea, con los datos en ese mismo orden.\n\nEn parejas. ¿Dónde pondrían NA si a Isla le faltara el puntaje?"
   }
 ]
