@@ -826,13 +826,6 @@
     "text": "Clase 4 · Práctica de 10 minutos. ¿Cuántos pingüinos respaldan el gráfico?\nEn parejas, del minuto 120 al 130. Usen la tabla pinguinos que acabamos de ver.\nDescargar en R la práctica de la clase 4.\n\n2 min. Revisen pinguinos. Identifiquen la especie y las dos mediciones del gráfico.\n3 min. Creen una columna lógica que indique si ambas mediciones están disponibles.\n3 min. Resuman por especie el total, los registros con ambas medidas y los que quedaron fuera.\n2 min. Sumen los registros con ambas medidas. Expliquen por qué hay pingüinos sin punto.\n\nEntreguen la tabla por especie y una oración que explique por qué algunos pingüinos no salen en el gráfico."
   },
   {
-    "objectID": "leccion-1.html#clase-4-examen-parcial",
-    "href": "leccion-1.html#clase-4-examen-parcial",
-    "title": "Clase 4. Analizando datos: los pingüinos",
-    "section": "Clase 4 · Examen parcial",
-    "text": "Clase 4 · Examen parcial\nReclamos de una tienda\nDescargar plantilla en R. Examen parcial\nInstrucciones del Examen parcial. Ahí pueden ver qué se entrega y cómo se reparten los 10 puntos."
-  },
-  {
     "objectID": "leccion-1.html#clase-4-tarea-opcional-sobre-el-pico",
     "href": "leccion-1.html#clase-4-tarea-opcional-sobre-el-pico",
     "title": "Clase 4. Analizando datos: los pingüinos",
