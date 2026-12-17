@@ -317,6 +317,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="resumir-filas-con-collapse" class="level3">
 <h3 class="anchored" data-anchor-id="resumir-filas-con-collapse">Resumir filas con <code>summarise()</code> y <code>collap()</code></h3>
 <p>Agrupar por <code>carrier</code> y <code>origin</code> permite calcular un promedio para cada combinación de aerolínea y aeropuerto. Primero quitamos los atrasos ausentes para que el conteo corresponda a los vuelos que entran en el promedio. El valor −5 se conserva porque representa una salida adelantada.</p>
+<figure class="figure">
+<img src="imagenes/vuelos-r-resumir.png" class="img-fluid figure-img" width="1360" height="990" loading="lazy" decoding="async" alt="Cuatro filas de vuelos se resumen en dos filas de promedios." aria-describedby="leyenda-vuelos-r-resumir">
+<figcaption id="leyenda-vuelos-r-resumir" class="figure-caption">AA en JFK pasa de 10 y 20 minutos a un promedio de 15. Para DL en LGA se descarta el valor NA y queda un promedio de 10 minutos.</figcaption>
+</figure>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb-vuelos-2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb-vuelos-2-1"><a href="#cb-vuelos-2-1" aria-hidden="true" tabindex="-1"></a>vuelos_validos <span class="ot">&lt;-</span> vuelos_ejemplo <span class="sc">|&gt;</span></span>
 <span id="cb-vuelos-2-2"><a href="#cb-vuelos-2-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(dep_delay))</span>
 <span id="cb-vuelos-2-3"><a href="#cb-vuelos-2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -340,6 +344,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="vuelos-de-largo-a-ancho" class="level3">
 <h3 class="anchored" data-anchor-id="vuelos-de-largo-a-ancho">Pasar de formato largo a ancho con <code>pivot_wider()</code></h3>
 <p>En <code>por_aeropuerto</code>, cada combinación de aerolínea y aeropuerto ocupa una fila. Para comparar JFK y LGA lado a lado, usamos <code>carrier</code> como identificador de fila, <code>origin</code> como fuente de los nombres de columnas y el promedio para llenar las celdas.</p>
+<figure class="figure">
+<img src="imagenes/vuelos-r-formato-ancho.png" class="img-fluid figure-img" width="1360" height="990" loading="lazy" decoding="async" alt="Cuatro filas del formato largo se convierten en dos filas del formato ancho." aria-describedby="leyenda-vuelos-r-formato-ancho">
+<figcaption id="leyenda-vuelos-r-formato-ancho" class="figure-caption">JFK y LGA pasan de ser valores de la columna de aeropuerto a encabezar columnas. Los promedios de AA, 15 y −5 minutos, quedan uno junto al otro en su fila.</figcaption>
+</figure>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb-vuelos-4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb-vuelos-4-1"><a href="#cb-vuelos-4-1" aria-hidden="true" tabindex="-1"></a>promedios <span class="ot">&lt;-</span> por_aeropuerto <span class="sc">|&gt;</span></span>
 <span id="cb-vuelos-4-2"><a href="#cb-vuelos-4-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(carrier, origin, atraso_promedio_min)</span>
 <span id="cb-vuelos-4-3"><a href="#cb-vuelos-4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -379,6 +387,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="vuelos-de-ancho-a-largo" class="level3">
 <h3 class="anchored" data-anchor-id="vuelos-de-ancho-a-largo">Volver a formato largo con <code>gather()</code> y <code>pivot_longer()</code></h3>
 <p><code>gather()</code> reúne las columnas <code>JFK</code> y <code>LGA</code>. Los nombres de las columnas van a <code>origin</code> y los números van a <code>atraso_promedio_min</code>. <code>carrier</code> sigue identificando la aerolínea.</p>
+<figure class="figure">
+<img src="imagenes/vuelos-r-formato-largo.png" class="img-fluid figure-img" width="1360" height="990" loading="lazy" decoding="async" alt="Dos filas del formato ancho se convierten en cuatro filas del formato largo." aria-describedby="leyenda-vuelos-r-formato-largo">
+<figcaption id="leyenda-vuelos-r-formato-largo" class="figure-caption">Las columnas JFK y LGA se reúnen en la columna de aeropuerto. AA aparece en dos filas, una con JFK y 15 minutos y otra con LGA y −5 minutos.</figcaption>
+</figure>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb-vuelos-6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb-vuelos-6-1"><a href="#cb-vuelos-6-1" aria-hidden="true" tabindex="-1"></a>largo_gather <span class="ot">&lt;-</span> ancho <span class="sc">|&gt;</span></span>
 <span id="cb-vuelos-6-2"><a href="#cb-vuelos-6-2" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">gather</span>(</span>
 <span id="cb-vuelos-6-3"><a href="#cb-vuelos-6-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">key =</span> <span class="st">&quot;origin&quot;</span>, <span class="at">value =</span> <span class="st">&quot;atraso_promedio_min&quot;</span>, JFK, LGA</span>
@@ -400,6 +412,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="unir-texto-con-collapse" class="level3">
 <h3 class="anchored" data-anchor-id="unir-texto-con-collapse">Unir valores de texto con <code>paste(..., collapse = ...)</code></h3>
 <p>En R base, <code>collapse</code> también es un argumento de <code>paste()</code>. <code>sep</code> une las columnas elemento por elemento y <code>collapse</code> junta todas las etiquetas en un solo texto.</p>
+<figure class="figure">
+<img src="imagenes/vuelos-r-unir-texto.png" class="img-fluid figure-img" width="1360" height="816" loading="lazy" decoding="async" alt="Dos pares de valores se unen primero por fila y después en un solo texto." aria-describedby="leyenda-vuelos-r-unir-texto">
+<figcaption id="leyenda-vuelos-r-unir-texto" class="figure-caption">sep une AA con JFK y AA con LGA usando un guion. collapse junta las dos etiquetas con una coma y un espacio para formar «AA-JFK, AA-LGA».</figcaption>
+</figure>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb-vuelos-8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb-vuelos-8-1"><a href="#cb-vuelos-8-1" aria-hidden="true" tabindex="-1"></a>etiquetas <span class="ot">&lt;-</span> <span class="fu">paste</span>(promedios<span class="sc">$</span>carrier, promedios<span class="sc">$</span>origin, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>)</span>
 <span id="cb-vuelos-8-2"><a href="#cb-vuelos-8-2" aria-hidden="true" tabindex="-1"></a>etiquetas</span>
 <span id="cb-vuelos-8-3"><a href="#cb-vuelos-8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(etiquetas, <span class="at">collapse =</span> <span class="st">&quot;, &quot;</span>)</span></code></pre></div><button type="button" title="Copiar al portapapeles" aria-label="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
