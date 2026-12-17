@@ -135,149 +135,163 @@
   {
     "objectID": "diapositivas-2.html#agenda-150-minutos",
     "href": "diapositivas-2.html#agenda-150-minutos",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Agenda · 150 minutos",
-    "text": "Agenda · 150 minutos\n\n\n\nMinutos\nActividad\n\n\n\n\n0–10\nPromedios a mano\n\n\n10–30\nCon el grupo, vuelos\n\n\n30–50\nCon el grupo, cafetería\n\n\n50–80\nRecreo de 30 minutos\n\n\n80–105\nPráctica · filtros de cafetería\n\n\n105–130\nPráctica · festival\n\n\n130–150\nRevisamos los resultados y salida individual"
+    "text": "Agenda · 150 minutos Minutos Actividad 0–10 Inicio y promedios a mano 10–30 Vuelos y resúmenes por aerolínea 30–40 Limpieza de texto 40–50 Fechas y horas en la cafetería 50–80 Recreo 80–105 Reorganización de tablas 105–120 Conteos y proporciones del festival 120–130 Práctica de los 15 minutos 130–140 Filtros por pedido y por turno 140–150 Cierre y Trabajo grupal II"
   },
   {
     "objectID": "diapositivas-2.html#qué-registra-una-fila-de-vuelos",
     "href": "diapositivas-2.html#qué-registra-una-fila-de-vuelos",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "¿Qué registra una fila de vuelos?",
-    "text": "¿Qué registra una fila de vuelos?\n\n\n\nIlustración generada\n\nUna fila = un vuelo.\n\norigin: aeropuerto de salida.\ncarrier: código de aerolínea.\ndep_delay: retraso de salida, en minutos.\n\n\nLa tabla nycflights13::flights reúne salidas desde Nueva York en 2013. ¿Cómo registrarían un vuelo que salió 5 minutos antes?"
+    "text": "¿Qué registra una fila de vuelos? Ilustración generada Una fila = un vuelo. origin: aeropuerto de salida. carrier: código de aerolínea. dep_delay: retraso de salida, en minutos. La tabla nycflights13::flights reúne salidas desde Nueva York en 2013. ¿Cómo registrarían un vuelo que salió 5 minutos antes?"
   },
   {
     "objectID": "diapositivas-2.html#con-cuál-aerolínea-viajarían",
     "href": "diapositivas-2.html#con-cuál-aerolínea-viajarían",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "¿Con cuál aerolínea viajarían?",
-    "text": "¿Con cuál aerolínea viajarían?\nUna aerolínea acumula 60 minutos en 2 vuelos. Otra acumula 100 minutos en 10 vuelos.\n\nCalculen los dos promedios.\n¿Qué cambia si solo miramos el total?\n¿Qué efecto tendría un vuelo que salió 5 minutos antes?\n\n\nPromedios de apertura: 30 y 10 minutos. Un retraso de −5 indica salida anticipada."
+    "text": "¿Con cuál aerolínea viajarían? Una aerolínea acumula 60 minutos en 2 vuelos. Otra acumula 100 minutos en 10 vuelos. Calculen los dos promedios. ¿Qué cambia si solo miramos el total? ¿Qué efecto tendría un vuelo que salió 5 minutos antes? Promedios de apertura: 30 y 10 minutos. Un retraso de −5 indica salida anticipada. span.MJX_Assistive_MathML { position:absolute!important; clip: rect(1px, 1px, 1px, 1px); padding: 1px 0 0 0!important; border: 0!important; height: 1px!important; width: 1px!important; overflow: hidden!important; display:block!important; }"
   },
   {
     "objectID": "diapositivas-2.html#quedémonos-con-los-vuelos-que-tienen-dato",
     "href": "diapositivas-2.html#quedémonos-con-los-vuelos-que-tienen-dato",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Quedémonos con los vuelos que tienen dato",
-    "text": "Quedémonos con los vuelos que tienen dato\nlibrary(dplyr)\n\nvuelos &lt;- nycflights13::flights\nhead(select(vuelos, carrier, origin, dep_delay)) # Vista de tres columnas\nsum(is.na(vuelos$dep_delay))\n\nvuelos_con_dato &lt;- vuelos |&gt;\n  filter(!is.na(dep_delay)) # Solo retrasos registrados\n¿Cuáles filas se excluyen y por qué?"
+    "text": "Quedémonos con los vuelos que tienen dato library(dplyr) vuelos <- nycflights13::flights head(select(vuelos, carrier, origin, dep_delay)) # Vista de tres columnas sum(is.na(vuelos$dep_delay)) vuelos_con_dato <- vuelos |> filter(!is.na(dep_delay)) # Solo retrasos registrados ¿Cuáles filas se excluyen y por qué?"
   },
   {
     "objectID": "diapositivas-2.html#cuántos-vuelos-quedan-después-del-filtro",
     "href": "diapositivas-2.html#cuántos-vuelos-quedan-después-del-filtro",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "¿Cuántos vuelos quedan después del filtro?",
-    "text": "¿Cuántos vuelos quedan después del filtro?\nselect() deja a la vista estas tres columnas. Cada fila sigue siendo un vuelo.\n\n\n\nAerolínea\nOrigen\nRetraso (min)\n\n\n\n\nUA\nEWR\n2\n\n\nUA\nLGA\n4\n\n\nAA\nJFK\n2\n\n\n\nfilter(!is.na(dep_delay)) conserva 328 521 de 336 776 vuelos. Los 8 255 registros sin retraso informado quedan fuera del promedio."
+    "text": "¿Cuántos vuelos quedan después del filtro? select() deja a la vista estas tres columnas. Cada fila sigue siendo un vuelo. Aerolínea Origen Retraso (min) UA EWR 2 UA LGA 4 AA JFK 2 filter(!is.na(dep_delay)) conserva 328 521 de 336 776 vuelos. Los 8 255 registros sin retraso informado quedan fuera del promedio."
   },
   {
     "objectID": "diapositivas-2.html#saquemos-el-promedio-por-aerolínea",
     "href": "diapositivas-2.html#saquemos-el-promedio-por-aerolínea",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Saquemos el promedio por aerolínea",
-    "text": "Saquemos el promedio por aerolínea\ntabla_retrasos &lt;- vuelos_con_dato |&gt;\n  group_by(carrier) |&gt; # Mismas filas, agrupadas por aerolínea\n  summarise(\n    vuelos_con_dato = n(), # Cuenta filas dentro de cada grupo\n    retraso_promedio_min = mean(dep_delay),\n    .groups = \"drop\"\n  ) |&gt;\n  arrange(desc(retraso_promedio_min)) # Orden de mayor a menor\n\nhead(tabla_retrasos, 5)\n¿Qué vuelos cuenta n()? ¿En qué unidad está el promedio?"
+    "text": "Saquemos el promedio por aerolínea tabla_retrasos <- vuelos_con_dato |> group_by(carrier) |> # Mismas filas, agrupadas por aerolínea summarise( vuelos_con_dato = n(), # Cuenta filas dentro de cada grupo retraso_promedio_min = mean(dep_delay), .groups = \"drop\" ) |> arrange(desc(retraso_promedio_min)) # Orden de mayor a menor head(tabla_retrasos, 5) ¿Qué vuelos cuenta n()? ¿En qué unidad está el promedio?"
   },
   {
     "objectID": "diapositivas-2.html#de-miles-de-vuelos-a-16-aerolíneas",
     "href": "diapositivas-2.html#de-miles-de-vuelos-a-16-aerolíneas",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "De miles de vuelos a 16 aerolíneas",
-    "text": "De miles de vuelos a 16 aerolíneas\ngroup_by(carrier) organiza las mismas 328 521 filas en 16 grupos. summarise() las reduce a 16 filas, una por aerolínea. arrange() cambia el orden.\n\n\n\nAerolínea\nVuelos con dato\nPromedio (min)\n\n\n\n\nF9\n682\n20,2\n\n\nEV\n51 356\n20,0\n\n\nYV\n545\n19,0\n\n\n\nF9 ocupa el primer puesto. ¿Cuántos vuelos respaldan esa media?"
+    "text": "De miles de vuelos a 16 aerolíneas group_by(carrier) organiza las mismas 328 521 filas en 16 grupos. summarise() las reduce a 16 filas, una por aerolínea. arrange() cambia el orden. Aerolínea Vuelos con dato Promedio (min) F9 682 20,2 EV 51 356 20,0 YV 545 19,0 F9 ocupa el primer puesto. ¿Cuántos vuelos respaldan esa media?"
   },
   {
     "objectID": "diapositivas-2.html#en-parejas-comparemos-dos-aerolíneas",
     "href": "diapositivas-2.html#en-parejas-comparemos-dos-aerolíneas",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "En parejas: comparemos dos aerolíneas",
-    "text": "En parejas: comparemos dos aerolíneas\nUsen las dos primeras filas del resumen. Lean el atraso promedio y cuántos vuelos se usaron en cada caso. ¿Qué se perdería si quitáramos el conteo de la tabla?"
+    "text": "En parejas: comparemos dos aerolíneas Usen las dos primeras filas del resumen. Lean el atraso promedio y cuántos vuelos se usaron en cada caso. ¿Qué se perdería si quitáramos el conteo de la tabla?"
+  },
+  {
+    "objectID": "diapositivas-2.html#texto-y-fechas-de-la-cafeteria",
+    "href": "diapositivas-2.html#texto-y-fechas-de-la-cafeteria",
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Preparación de los pedidos",
+    "text": "Preparación de los pedidos 30–40 min · Limpieza de texto 40–50 min · Fechas y horas Normalicen los productos, interpreten la hora de cada pedido y obtengan el turno antes de resumir."
   },
   {
     "objectID": "diapositivas-2.html#armemos-la-tabla-de-pedidos",
     "href": "diapositivas-2.html#armemos-la-tabla-de-pedidos",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Armemos la tabla de pedidos",
-    "text": "Armemos la tabla de pedidos\nlibrary(dplyr)\nlibrary(lubridate)\nlibrary(stringr)\n\n# Cada línea de datos representa un pedido ficticio.\npedidos &lt;- tribble(\n  ~fecha_hora,       ~producto,       ~unidades, ~precio_crc,\n  \"2026-11-02 08:15\", \" Café \",               2,        1000,\n  \"2026-11-02 09:10\", \"CAFÉ\",                 1,        1000,\n  \"2026-11-02 12:20\", \"Almuerzo\",             2,        3500,\n  \"2026-11-02 13:05\", \" ALMUERZO \",           1,        3500,\n  \"2026-11-03 08:40\", \"café\",                 3,        1000,\n  \"2026-11-03 12:10\", \"Almuerzo\",             1,        3500,\n  \"2026-11-03 15:30\", \"Repostería\",           2,        1500,\n  \"2026-11-03 16:00\", \" repostería \",         1,        1500\n)\n¿Qué diferencias observan entre los nombres que describen el mismo producto?"
+    "text": "Armemos la tabla de pedidos library(dplyr) library(lubridate) library(stringr) # Cada línea de datos representa un pedido ficticio. pedidos <- tribble( ~fecha_hora, ~producto, ~unidades, ~precio_crc, \"2026-11-02 08:15\", \" Café \", 2, 1000, \"2026-11-02 09:10\", \"CAFÉ\", 1, 1000, \"2026-11-02 12:20\", \"Almuerzo\", 2, 3500, \"2026-11-02 13:05\", \" ALMUERZO \", 1, 3500, \"2026-11-03 08:40\", \"café\", 3, 1000, \"2026-11-03 12:10\", \"Almuerzo\", 1, 3500, \"2026-11-03 15:30\", \"Repostería\", 2, 1500, \"2026-11-03 16:00\", \" repostería \", 1, 1500 ) ¿Qué diferencias observan entre los nombres que describen el mismo producto?"
   },
   {
     "objectID": "diapositivas-2.html#a-qué-turno-corresponde-cada-pedido",
     "href": "diapositivas-2.html#a-qué-turno-corresponde-cada-pedido",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "¿A qué turno corresponde cada pedido?",
-    "text": "¿A qué turno corresponde cada pedido?\npedidos_limpios &lt;- pedidos |&gt;\n  mutate(\n    producto = str_to_lower(str_squish(producto), locale = \"es\"),\n    fecha_hora = ymd_hm(fecha_hora, tz = \"America/Costa_Rica\"), # Texto a fecha\n    hora = hour(fecha_hora),\n    turno = case_when( # Usa la primera condición verdadera.\n      hora &lt; 12 ~ \"Mañana\",\n      hora &lt; 14 ~ \"Mediodía\",\n      TRUE ~ \"Tarde\"\n    ),\n    ingreso_crc = unidades * precio_crc # Ingreso de este pedido\n  )\n¿En qué turno cae un pedido a las 12:00?"
+    "text": "¿A qué turno corresponde cada pedido? pedidos_limpios <- pedidos |> mutate( producto = str_to_lower(str_squish(producto), locale = \"es\"), fecha_hora = ymd_hm(fecha_hora, tz = \"America/Costa_Rica\"), # Texto a fecha hora = hour(fecha_hora), turno = case_when( # Usa la primera condición verdadera. hora < 12 ~ \"Mañana\", hora < 14 ~ \"Mediodía\", TRUE ~ \"Tarde\" ), ingreso_crc = unidades * precio_crc # Ingreso de este pedido ) ¿En qué turno cae un pedido a las 12:00?"
   },
   {
     "objectID": "diapositivas-2.html#veamos-cómo-queda-un-pedido",
     "href": "diapositivas-2.html#veamos-cómo-queda-un-pedido",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Veamos cómo queda un pedido",
-    "text": "Veamos cómo queda un pedido\n\n\n\nCampo\nEntrada\nResultado\n\n\n\n\nProducto\n« Café »\ncafé\n\n\nFecha y hora\n«2026-11-02 08:15»\nFecha y hora de Costa Rica\n\n\nHora y turno\nSe extraen de la fecha y hora\n8, Mañana\n\n\nIngreso\n2 unidades × ₡1 000\n₡2 000\n\n\n\nmutate() conserva los 8 pedidos. El siguiente resumen los reduce a 3 filas, una por turno."
+    "text": "Veamos cómo queda un pedido Campo Entrada Resultado Producto « Café » café Fecha y hora «2026-11-02 08:15» Fecha y hora de Costa Rica Hora y turno Se extraen de la fecha y hora 8, Mañana Ingreso 2 unidades × ₡1 000 ₡2 000 mutate() conserva los 8 pedidos. El siguiente resumen los reduce a 3 filas, una por turno."
   },
   {
     "objectID": "diapositivas-2.html#contemos-los-pedidos-y-sumemos-los-ingresos",
     "href": "diapositivas-2.html#contemos-los-pedidos-y-sumemos-los-ingresos",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Contemos los pedidos y sumemos los ingresos",
-    "text": "Contemos los pedidos y sumemos los ingresos\nturnos &lt;- pedidos_limpios |&gt;\n  group_by(turno) |&gt; # El resumen tendrá una fila por turno.\n  summarise(\n    pedidos = n(), # Cuenta pedidos.\n    unidades = sum(unidades), # Suma artículos vendidos.\n    ingresos_crc = sum(ingreso_crc),\n    .groups = \"drop\"\n  ) |&gt;\n  arrange(desc(ingresos_crc))\n\nturnos\n¿Por qué contamos filas para pedidos y sumamos para unidades?"
+    "text": "Contemos los pedidos y sumemos los ingresos turnos <- pedidos_limpios |> group_by(turno) |> # El resumen tendrá una fila por turno. summarise( pedidos = n(), # Cuenta pedidos. unidades = sum(unidades), # Suma artículos vendidos. ingresos_crc = sum(ingreso_crc), .groups = \"drop\" ) |> arrange(desc(ingresos_crc)) turnos ¿Por qué contamos filas para pedidos y sumamos para unidades?"
   },
   {
     "objectID": "diapositivas-2.html#qué-turnos-requieren-más-personal",
     "href": "diapositivas-2.html#qué-turnos-requieren-más-personal",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "¿Qué turnos requieren más personal?",
-    "text": "¿Qué turnos requieren más personal?\n\n\n\nTurno\nPedidos\nUnidades\nIngresos\n\n\n\n\nMediodía\n3\n4\n₡14 000\n\n\nMañana\n3\n6\n₡6 000\n\n\nTarde\n2\n3\n₡4 500\n\n\n\n¿Qué dato pedirían para decidir cuántas personas hacen falta?"
+    "text": "¿Qué turnos requieren más personal? Turno Pedidos Unidades Ingresos Mediodía 3 4 ₡14 000 Mañana 3 6 ₡6 000 Tarde 2 3 ₡4 500 ¿Qué dato pedirían para decidir cuántas personas hacen falta?"
   },
   {
     "objectID": "diapositivas-2.html#en-parejas-probemos-un-pedido-nuevo",
     "href": "diapositivas-2.html#en-parejas-probemos-un-pedido-nuevo",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "En parejas: probemos un pedido nuevo",
-    "text": "En parejas: probemos un pedido nuevo\nImaginen un pedido de dos almuerzos a las 12:30. Digan en qué turno entraría y cómo calcularían su ingreso. Revisen su respuesta con pedidos_limpios y el precio del almuerzo."
+    "text": "En parejas: probemos un pedido nuevo Imaginen un pedido de dos almuerzos a las 12:30. Digan en qué turno entraría y cómo calcularían su ingreso. Revisen su respuesta con pedidos_limpios y el precio del almuerzo."
   },
   {
     "objectID": "diapositivas-2.html#recreo-30-minutos",
     "href": "diapositivas-2.html#recreo-30-minutos",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Recreo · 30 minutos",
-    "text": "Recreo · 30 minutos\nCuando volvamos del recreo, abran el código de la cafetería del campus."
+    "text": "Recreo · 30 minutos Después del recreo, abran la práctica de reorganización de tablas."
   },
   {
-    "objectID": "diapositivas-2.html#en-parejas-filtro-por-pedido-o-por-turno",
-    "href": "diapositivas-2.html#en-parejas-filtro-por-pedido-o-por-turno",
-    "title": "Clase 5. Analizando datos: los vuelos",
-    "section": "En parejas: ¿filtro por pedido o por turno?",
-    "text": "En parejas: ¿filtro por pedido o por turno?\n25 minutos. Trabajen con pedidos_limpios y turnos del caso de cafetería.\n\nFiltren café antes de las 9 a. m.\nSeleccionen café o repostería con al menos dos unidades.\nApliquen el umbral de ₡6 000 a pedidos individuales y después a los totales por turno.\n\nCompartan qué representa una fila en los dos resultados del último paso."
+    "objectID": "diapositivas-2.html#reorganizacion-de-tablas",
+    "href": "diapositivas-2.html#reorganizacion-de-tablas",
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Reorganización de tablas",
+    "text": "Reorganización de tablas 25 minutos (80–105). Conserven el significado de cada observación al cambiar de formato. pivot_wider() y spread() llevan categorías a encabezados. pivot_longer() y gather() reúnen encabezados en filas. separate() y unite() dividen y reúnen partes de un valor. Fichas y código en la lección."
   },
   {
     "objectID": "diapositivas-2.html#en-parejas-cuánto-hay-que-esperar-en-el-festival",
     "href": "diapositivas-2.html#en-parejas-cuánto-hay-que-esperar-en-el-festival",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "En parejas: ¿cuánto hay que esperar en el festival?",
-    "text": "En parejas: ¿cuánto hay que esperar en el festival?\n15 minutos (105–120). Ejecuten la tabla de filas en un festival.\n\nCuenten todas las llegadas por hora.\nCalculen la proporción que esperó más de 15 minutos.\nComparen la hora que tiene más esperas largas con la de mayor proporción.\n\nCompartan el conteo y el denominador de cada hora."
+    "text": "En parejas: ¿cuánto hay que esperar en el festival? 15 minutos (105–120). Ejecuten la tabla de filas en un festival. Cuenten todas las llegadas por hora. Calculen la proporción que esperó más de 15 minutos. Comparen la hora que tiene más esperas largas con la de mayor proporción. Compartan el conteo y el denominador de cada hora."
   },
   {
     "objectID": "diapositivas-2.html#clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos",
     "href": "diapositivas-2.html#clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Clase 5 · Práctica de 10 minutos. ¿Qué cambia al incluir exactamente 15 minutos?",
-    "text": "Clase 5 · Práctica de 10 minutos. ¿Qué cambia al incluir exactamente 15 minutos?\nEn parejas, del minuto 120 al 130. Usen la tabla festival con los tiempos de espera.\nDescargar en R la práctica de la clase 5.\n\n2 min. Revisen festival y localicen la espera de exactamente 15 minutos.\n3 min. Agrupen por hora. Cuenten todas las llegadas y cuántas esperas cumplen cada umbral: &gt; 15 y &gt;= 15.\n3 min. Calculen ambas proporciones usando como denominador todas las llegadas de cada hora.\n2 min. Identifiquen la hora donde cambia la proporción y expliquen qué registro lo causa.\n\nEntreguen la tabla con los conteos y las proporciones. En una oración, expliquen qué cambió al incluir las esperas de 15 minutos."
+    "text": "Clase 5 · Práctica de 10 minutos. ¿Qué cambia al incluir exactamente 15 minutos? En parejas, del minuto 120 al 130. Usen la tabla festival con los tiempos de espera. Descargar en R la práctica de la clase 5. 2 min. Revisen festival y localicen la espera de exactamente 15 minutos. 3 min. Agrupen por hora. Cuenten todas las llegadas y cuántas esperas cumplen cada umbral: > 15 y >= 15. 3 min. Calculen ambas proporciones usando como denominador todas las llegadas de cada hora. 2 min. Identifiquen la hora donde cambia la proporción y expliquen qué registro lo causa. Entreguen la tabla con los conteos y las proporciones. En una oración, expliquen qué cambió al incluir las esperas de 15 minutos."
+  },
+  {
+    "objectID": "diapositivas-2.html#en-parejas-filtro-por-pedido-o-por-turno",
+    "href": "diapositivas-2.html#en-parejas-filtro-por-pedido-o-por-turno",
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "En parejas: ¿filtro por pedido o por turno?",
+    "text": "En parejas: ¿filtro por pedido o por turno? 10 minutos (130–140). Trabajen con pedidos_limpios y turnos del caso de cafetería. Filtren café antes de las 9 a. m. Seleccionen café o repostería con al menos dos unidades. Apliquen el umbral de ₡6 000 a pedidos individuales y después a los totales por turno. Compartan qué representa una fila en los dos resultados del último paso."
   },
   {
     "objectID": "diapositivas-2.html#para-cerrar",
     "href": "diapositivas-2.html#para-cerrar",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Para cerrar",
-    "text": "Para cerrar\n¿Dónde colocarían un filtro para conservar aerolíneas con al menos 100 vuelos con dato?\nExpliquen la diferencia entre n() y mean(dep_delay) en una fila de esa tabla."
+    "text": "Para cerrar 10 minutos (140–150). ¿Dónde colocarían un filtro para conservar aerolíneas con al menos 100 vuelos con dato? Expliquen la diferencia entre n() y mean(dep_delay) en una fila de esa tabla."
   },
   {
     "objectID": "diapositivas-2.html#trabajo-grupal-ii",
     "href": "diapositivas-2.html#trabajo-grupal-ii",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Trabajo grupal II",
-    "text": "Trabajo grupal II\nCafetería en días hábiles y fin de semana\nDescargar plantilla en R. Trabajo grupal II\nDescargar en R: Filas en el festival\nAgreguen tres pedidos del viernes y tres del sábado. Incluyan variantes de un nombre y limpien el texto. Usen wday() con week_start = 1.\nEntreguen un script, la tabla de pedidos e ingresos por tipo de día y dos oraciones que comparen el ingreso total con el ingreso promedio por pedido.\nInstrucciones y criterios de evaluación · Tarea alternativa sobre el festival"
+    "text": "Trabajo grupal II Cafetería en días hábiles y fin de semana Descargar plantilla en R. Trabajo grupal II Descargar en R: Filas en el festival Resuelvan solo la variante asignada: preparación, resumen y reorganización. Entreguen un script reproducible, el resumen, las tablas larga y ancha y una interpretación breve. Instrucciones y criterios de evaluación · Tarea alternativa sobre el festival"
   },
   {
     "objectID": "diapositivas-2.html#materiales-de-la-clase",
     "href": "diapositivas-2.html#materiales-de-la-clase",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Materiales de la clase",
-    "text": "Materiales de la clase\nHorario, ejercicios y tarea · Laboratorio tidyverse"
+    "text": "Materiales de la clase Horario, ejercicios y tarea · Laboratorio tidyverse"
   },
   {
     "objectID": "diapositivas-0.html#agenda-150-minutos",
@@ -485,65 +499,100 @@
   {
     "objectID": "leccion-2.html",
     "href": "leccion-2.html",
-    "title": "Clase 5. Analizando datos: los vuelos",
+    "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "",
-    "text": "¿Qué aerolínea se atrasó más en promedio? Para empezar, imagine dos aerolíneas. Una suma 60 minutos de atraso en 2 vuelos y la otra suma 100 minutos en 10 vuelos. Saque los dos promedios. Luego repita la idea con vuelos que salieron de Nueva York en 2013. Si dep_delay es negativo, el vuelo salió antes de la hora prevista.\nVer las diapositivas."
-  },
-  {
-    "objectID": "leccion-2.html#agenda",
-    "href": "leccion-2.html#agenda",
-    "title": "Clase 5. Analizando datos: los vuelos",
-    "section": "Agenda",
-    "text": "Agenda\nLa clase dura dos horas y media. Los enlaces llevan al código y a las instrucciones de cada actividad.\n\n\n\n\n\n\n\n\nMinutos\nModalidad\nActividad\n\n\n\n\n0–10\nPara empezar\nCalculen los promedios de los dos grupos ficticios de vuelos y comparen sus tamaños.\n\n\n10–30\nCon el grupo\nVuelos. Filtre retrasos ausentes, agrupe por aerolínea y contraste el conteo con el promedio.\n\n\n30–50\nCon el grupo\nCafetería. Limpie nombres, interprete la fecha y hora, cree turnos y resuma pedidos e ingresos.\n\n\n50–80\nRecreo de 30 minutos\n\n\n\n80–105\nTrabajo en clase\nCafetería. Practiquen condiciones combinadas y comparen un filtro aplicado a pedidos con uno aplicado a turnos resumidos.\n\n\n105–130\nTrabajo en clase\nFestival. Calculen conteos y proporciones de esperas largas por hora. Marquen cuántas observaciones hay por hora.\n\n\n130–140\nRevisamos los resultados\nComparen la cafetería (pedidos frente a ingresos) con el festival (conteos frente a proporciones).\n\n\n140–150\nCierre individual\nIndiquen en qué punto aplicarían el umbral mínimo de un grupo y qué calculan n() y mean()."
+    "text": "En esta sesión prepararemos tablas para responder preguntas sobre vuelos, pedidos y tiempos de espera. Al final podrán limpiar texto con stringr, interpretar fechas y horas con lubridate, reorganizar columnas y filas con tidyr y explicar qué significan los conteos, promedios y proporciones obtenidos. Ver las diapositivas de la clase."
   },
   {
     "objectID": "leccion-2.html#qué-vamos-a-usar-en-clase",
     "href": "leccion-2.html#qué-vamos-a-usar-en-clase",
-    "title": "Clase 5. Analizando datos: los vuelos",
-    "section": "Qué vamos a usar en clase",
-    "text": "Qué vamos a usar en clase\n\nLo vemos en clase. Cafetería del campus.\nLo hacen en parejas. Filtros de cafetería · Filas en un festival.\nPara practicar un poco más. Cartelera de cine · Torneo de fútbol · Reservas de tutorías · Entregas de un comercio · Asistencia al gimnasio."
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Antes de empezar",
+    "text": "Antes de empezar Usen R 4.1 o posterior. Si les faltan paquetes, ejecuten este bloque una sola vez antes de la sesión. install.packages(c( \"dplyr\", \"tidyr\", \"stringr\", \"lubridate\", \"collapse\", \"nycflights13\" )) Los vuelos vienen en nycflights13. Los demás ejemplos incluyen sus datos en el código o en las plantillas enlazadas desde la página."
+  },
+  {
+    "objectID": "leccion-2.html#agenda",
+    "href": "leccion-2.html#agenda",
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Agenda de la sesión",
+    "text": "Agenda de la sesión Secuencia de la sesión de 150 minutos Minutos Modalidad Actividad 0–10 Inicio Promedios a mano. Identifiquen qué representa una fila de vuelos. 10–30 Demostración Atrasos de vuelos. Revisen datos ausentes, conteos y promedios por aerolínea. 30–40 Demostración Texto. Normalicen nombres y reconozcan patrones en la cafetería. 40–50 Demostración Fechas y horas. Conviertan la fecha del pedido y asignen el turno. 50–80 Recreo 30 minutos. 80–105 Práctica guiada Reorganicen tablas y practiquen cómo separar y unir columnas. 105–120 En parejas Festival. Comparen conteos y proporciones por hora. 120–130 En parejas Repitan el cálculo incluyendo las esperas de exactamente 15 minutos. 130–140 Discusión Comparen el filtro sobre pedidos con el filtro sobre totales por turno. 140–150 Cierre Respondan las preguntas de salida y revisen la variante del Trabajo grupal II."
   },
   {
     "objectID": "leccion-2.html#saquemos-el-atraso-promedio-por-aerolínea",
     "href": "leccion-2.html#saquemos-el-atraso-promedio-por-aerolínea",
-    "title": "Clase 5. Analizando datos: los vuelos",
-    "section": "Saquemos el atraso promedio por aerolínea",
-    "text": "Saquemos el atraso promedio por aerolínea\n\nCorra el código hasta el conteo de NA. ¿Qué representa una fila y en qué unidad se midió el atraso?\nAplique el filtro y use nrow() para ver cuántos vuelos quedaron.\nSaque el resumen. ¿Por qué ahora hay una fila por aerolínea? Lean la primera fila en voz alta e incluyan cuántos vuelos se usaron.\n\nlibrary(dplyr)\n\nvuelos &lt;- nycflights13::flights\nhead(select(vuelos, carrier, origin, dep_delay))\nsum(is.na(vuelos$dep_delay))\n\nvuelos_con_dato &lt;- vuelos |&gt;\n  filter(!is.na(dep_delay))\n\ntabla_retrasos &lt;- vuelos_con_dato |&gt;\n  group_by(carrier) |&gt;\n  summarise(\n    vuelos_con_dato = n(),\n    retraso_promedio_min = mean(dep_delay),\n    .groups = \"drop\"\n  ) |&gt;\n  arrange(desc(retraso_promedio_min))\n\nhead(tabla_retrasos, 5)\nSuponga que una aerolínea tiene tres valores de atraso: −5, 10 y NA. Al quitar el que no tiene dato quedan dos vuelos. Por eso n() da 2 y el promedio es de 2,5 minutos. En los datos completos hacemos ese cálculo por aerolínea y luego ordenamos los promedios. El conteo nos dice cuántos vuelos se usaron en cada uno.\nEn parejas. Miren las dos primeras aerolíneas del resumen. Comparen sus atrasos y cuántos vuelos tiene cada una. Explíquenle a su pareja cuál de las dos filas tiene más observaciones detrás del promedio."
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Atrasos de vuelos por aerolínea",
+    "text": "Atrasos de vuelos por aerolínea Para empezar. Una aerolínea suma 60 minutos de atraso en dos vuelos. La otra suma 100 minutos en diez vuelos. Calculen los dos promedios e indiquen qué representa cada denominador. Repitan la comparación con vuelos de Nueva York de 2013. Cada fila representa un vuelo. Un dep_delay negativo indica que el vuelo salió antes de la hora prevista. Corran el código hasta el conteo de NA. ¿Qué representa una fila y en qué unidad se midió el atraso? Apliquen el filtro y use nrow() para ver cuántos vuelos quedaron. Saquen el resumen. ¿Por qué ahora hay una fila por aerolínea? Lean la primera fila en voz alta e incluyan cuántos vuelos se usaron. library(dplyr) vuelos <- nycflights13::flights head(select(vuelos, carrier, origin, dep_delay)) sum(is.na(vuelos$dep_delay)) vuelos_con_dato <- vuelos |> filter(!is.na(dep_delay)) tabla_retrasos <- vuelos_con_dato |> group_by(carrier) |> summarise( vuelos_con_dato = n(), retraso_promedio_min = mean(dep_delay), .groups = \"drop\" ) |> arrange(desc(retraso_promedio_min)) head(tabla_retrasos, 5) Suponga que una aerolínea tiene tres valores de atraso: −5, 10 y NA. Al quitar el que no tiene dato quedan dos vuelos. Por eso n() da 2 y el promedio es de 2,5 minutos. En los datos completos hacemos ese cálculo por aerolínea y luego ordenamos los promedios. El conteo nos dice cuántos vuelos se usaron en cada uno. En parejas. Miren las dos primeras aerolíneas del resumen. Comparen sus atrasos y cuántos vuelos tiene cada una. Explíquenle a su pareja cuál de las dos filas tiene más observaciones detrás del promedio."
+  },
+  {
+    "objectID": "leccion-2.html#limpieza-de-texto",
+    "href": "leccion-2.html#limpieza-de-texto",
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Limpieza de texto",
+    "text": "Limpieza de texto Unifiquen los nombres antes de filtrar o agrupar. str_trim() quita espacios en los extremos y str_squish() reduce también los espacios internos. tolower() y toupper() pertenecen a R base. Para nombres con tildes, el ejemplo usa str_to_lower() con el idioma indicado. codigos <- c(\" sj \", \"AL\", \"he\") limpios <- stringr::str_trim(codigos) tolower(limpios) # \"sj\" \"al\" \"he\" toupper(limpios) # \"SJ\" \"AL\" \"HE\" stringr::str_pad(c(\"7\", \"42\"), width = 3, pad = \"0\") nombres <- c(\" CAFÉ \", \"Café frío\", \"Repostería\") producto <- stringr::str_to_lower( stringr::str_squish(nombres), locale = \"es\" ) stringr::str_detect(producto, \"^café\") # TRUE TRUE FALSE stringr::str_replace(producto, \"^café$\", \"café negro\") str_pad() completa un ancho mínimo y conserva los códigos como texto. En la búsqueda, ^café identifica los nombres que empiezan por «café». Para reemplazar solo «café» exacto, ^café$ exige también el final del texto. En clase. En la cafetería, encuentren dos formas de escribir un mismo producto antes y después de normalizarlo. Ejemplo de la cafetería."
+  },
+  {
+    "objectID": "leccion-2.html#fechas-y-horas",
+    "href": "leccion-2.html#fechas-y-horas",
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Fechas y horas",
+    "text": "Fechas y horas Elijan la función según el orden en que aparecen el año (y), el mes (m) y el día (d). Las primeras cuatro expresiones representan el mismo 7 de noviembre. Una fecha como 07/11/2026 requiere conocer la convención del origen de los datos. lubridate::ymd(\"2026-11-07\") lubridate::ydm(\"2026-07-11\") lubridate::mdy(\"11/07/2026\") lubridate::dmy(\"07/11/2026\") lubridate::hm(\"08:15\") lubridate::hms(\"08:15:30\") z <- \"America/Costa_Rica\" pedido <- lubridate::ymd_hm(\"2026-11-07 08:15\", tz = z) lubridate::ymd_hms(\"2026-11-07 08:15:30\", tz = z) lubridate::hour(pedido) # 8 lubridate::wday(pedido, week_start = 1) # 6, sábado hm() y hms() representan cantidades de horas, minutos y segundos sin fecha. Para registrar cuándo ocurrió un pedido, usen fecha y hora juntas con ymd_hm() o ymd_hms(), según la precisión disponible, e indiquen la zona horaria. En clase. En el caso de la cafetería, conviertan fecha_hora, asignen el turno con la hora y comparen el número de pedidos con el total de ingresos de cada turno. Datos y código de la cafetería."
   },
   {
     "objectID": "leccion-2.html#practica-resumir-y-reorganizar",
     "href": "leccion-2.html#practica-resumir-y-reorganizar",
-    "title": "Clase 5. Analizando datos: los vuelos",
-    "section": "Práctica guiada: resumir y reorganizar los atrasos",
-    "text": "\nPráctica guiada: resumir y reorganizar los atrasos\nUna fila puede representar un vuelo, el promedio de una aerolínea o el promedio de una aerolínea en un aeropuerto. Antes de elegir una función, decidan qué representará una fila de la tabla final.\nUsen estos seis vuelos ficticios para poder comprobar los resultados a mano. Corran los bloques en orden. Si les falta algún paquete, instálenlo una sola vez con install.packages(c(\"dplyr\", \"tidyr\", \"collapse\")).\nvuelos_ejemplo <- data.frame(\n  carrier = c(\"AA\", \"AA\", \"AA\", \"DL\", \"DL\", \"DL\"),\n  origin = c(\"JFK\", \"JFK\", \"LGA\", \"JFK\", \"LGA\", \"LGA\"),\n  dep_delay = c(10, 20, -5, 30, NA, 10)\n)\nvuelos_ejemplo\n\nResumir filas con summarise() y collap()\nAgrupar por carrier y origin permite calcular un promedio para cada combinación de aerolínea y aeropuerto. Primero quitamos los atrasos ausentes para que el conteo corresponda a los vuelos que entran en el promedio. El valor −5 se conserva porque representa una salida adelantada.\nvuelos_validos <- vuelos_ejemplo |>\n  dplyr::filter(!is.na(dep_delay))\n\npor_aeropuerto <- vuelos_validos |>\n  dplyr::group_by(carrier, origin) |>\n  dplyr::summarise(\n    vuelos_con_dato = dplyr::n(),\n    atraso_promedio_min = mean(dep_delay),\n    .groups = \"drop\"\n  )\n\npor_aeropuerto\nQuedan cuatro filas. Para AA en JFK, vuelos_con_dato vale 2 y el promedio es 15 minutos. Para DL en LGA, el conteo vale 1 y el promedio es 10 minutos.\nDentro del paquete collapse, collap() también resume datos por grupo. En la fórmula, a la izquierda de ~ van las columnas que se resumen y a la derecha, las variables de agrupación. FUN indica el cálculo.\ncollapse::collap(\n  vuelos_validos, dep_delay ~ carrier + origin,\n  FUN = collapse::fmean\n)\nEste bloque devuelve los mismos cuatro promedios en la columna dep_delay. En el primer bloque, summarise() también incluye el conteo de vuelos.\n\n\nPasar de formato largo a ancho con pivot_wider()\nEn por_aeropuerto, cada combinación de aerolínea y aeropuerto ocupa una fila. Para comparar JFK y LGA lado a lado, usamos carrier como identificador de fila, origin como fuente de los nombres de columnas y el promedio para llenar las celdas.\npromedios <- por_aeropuerto |>\n  dplyr::select(carrier, origin, atraso_promedio_min)\n\nancho <- promedios |>\n  tidyr::pivot_wider(\n    id_cols = carrier,\n    names_from = origin,\n    values_from = atraso_promedio_min\n  )\n\nancho\n\n\n\ncarrier\nJFK\nLGA\n\n\n\n\nAA\n15\n−5\n\n\nDL\n30\n10\n\n\n\nCada celda necesita un solo valor. En los datos iniciales, AA tiene dos vuelos en JFK, de modo que primero calculamos su promedio. Si falta una combinación de aerolínea y aeropuerto, la celda queda como NA por defecto. Un cero indicaría un promedio de cero minutos.\nEn código anterior, es común encontrar spread() para este paso:\ntidyr::spread(promedios, key = origin, value = atraso_promedio_min)\n\n\nVolver a formato largo con gather() y pivot_longer()\ngather() reúne las columnas JFK y LGA. Los nombres de las columnas van a origin y los números van a atraso_promedio_min. carrier sigue identificando la aerolínea.\nlargo_gather <- ancho |>\n  tidyr::gather(\n    key = \"origin\", value = \"atraso_promedio_min\", JFK, LGA\n  )\n\nlargo_gather\nPara código nuevo, usen pivot_longer(). Hace la misma transformación. El orden de las filas puede variar, así que ordenamos las dos tablas por aerolínea y aeropuerto antes de compararlas.\nlargo <- ancho |>\n  tidyr::pivot_longer(\n    cols = c(JFK, LGA),\n    names_to = \"origin\",\n    values_to = \"atraso_promedio_min\"\n  )\n\ndplyr::arrange(largo, carrier, origin)\ndplyr::arrange(largo_gather, carrier, origin)\nAmbas tablas tienen cuatro filas y tres columnas. Cada fila contiene el promedio de una combinación de aerolínea y aeropuerto.\n\n\nUnir valores de texto con paste(..., collapse = ...)\nEn R base, collapse también es un argumento de paste(). sep une las columnas elemento por elemento y collapse junta todas las etiquetas en un solo texto.\netiquetas <- paste(promedios$carrier, promedios$origin, sep = \"-\")\netiquetas\npaste(etiquetas, collapse = \", \")\nLa salida final es \"AA-JFK, AA-LGA, DL-JFK, DL-LGA\". Esto sirve para escribir una lista de grupos en un reporte.\n\n\nEjercicios de práctica\n\nAntes de correr el código, predigan cuántas filas quedarán al resumir por origin solamente. Calculen el conteo y el promedio de cada aeropuerto.\nEn vuelos_ejemplo, cambien el último 10 por NA. Repitan el resumen con los datos válidos y luego el paso a formato ancho. Expliquen qué aparece en la celda de DL y LGA y por qué.\nVuelvan a la tabla ancho original. Usen pivot_longer() para pasar solo JFK al formato largo. ¿Cuántas filas obtienen y qué pasa con la columna LGA?\nApliquen el flujo a nycflights13::flights. Filtren JFK y LGA, excluyan los atrasos ausentes y calculen el conteo y el promedio por aerolínea y aeropuerto. Hagan una tabla ancha de promedios y nombren una aerolínea que puedan comparar entre ambos aeropuertos. Incluyan los conteos al interpretar sus promedios.\n\n\n\nRespuestas para comprobar los ejercicios 1 a 3\n\n\nDos filas. JFK tiene 3 vuelos y un promedio de 20 minutos. LGA tiene 2 vuelos y un promedio de 2,5 minutos.\nDL–LGA queda como NA porque todos los atrasos de esa combinación están ausentes. Tras el filtro quedan tres combinaciones con datos.\nDos filas, una por aerolínea. Solo JFK se recoge en origin y LGA permanece como columna.\n\n\nPara estudiar las funciones con más ejemplos, consulten la documentación de tidyr, collapse y paste() en R base.\n\n"
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Práctica guiada de reorganización de tablas",
+    "text": "Práctica guiada de reorganización de tablas Del minuto 80 al 105. Partan del resumen de atrasos por aerolínea y aeropuerto. Pónganlo en formato ancho para comparar aeropuertos y vuelvan a formato largo para filtrar o agrupar. Una fila puede representar un vuelo, el promedio de una aerolínea o el promedio de una aerolínea en un aeropuerto. Antes de elegir una función, decidan qué representará una fila de la tabla final. Usen estos seis vuelos ficticios para poder comprobar los resultados a mano. Corran los bloques en orden. Si les falta algún paquete, instálenlo una sola vez con install.packages(c(\"dplyr\", \"tidyr\", \"collapse\")). vuelos_ejemplo <- data.frame( carrier = c(\"AA\", \"AA\", \"AA\", \"DL\", \"DL\", \"DL\"), origin = c(\"JFK\", \"JFK\", \"LGA\", \"JFK\", \"LGA\", \"LGA\"), dep_delay = c(10, 20, -5, 30, NA, 10) ) vuelos_ejemplo Resumir filas con summarise() y collap() Agrupar por carrier y origin permite calcular un promedio para cada combinación de aerolínea y aeropuerto. Primero quitamos los atrasos ausentes para que el conteo corresponda a los vuelos que entran en el promedio. El valor −5 se conserva porque representa una salida adelantada. Ambas funciones devuelven un promedio por aerolínea y aeropuerto. AA en JFK pasa de 10 y 20 minutos a 15. DL en LGA conserva un solo valor válido de 10 minutos. Ver código completo de la ficha vuelos <- data.frame( carrier = c(\"AA\", \"AA\", \"DL\", \"DL\"), origin = c(\"JFK\", \"JFK\", \"LGA\", \"LGA\"), minutos = c(10, 20, NA, 10) ) validos <- subset(vuelos, !is.na(minutos)) # Con dplyr por_grupo <- validos |> dplyr::group_by(carrier, origin) |> dplyr::summarise( minutos = mean(minutos), .groups = \"drop\" ) print(por_grupo) # Con collapse print(collapse::collap( validos, minutos ~ carrier + origin, FUN = collapse::fmean )) subset() quita el NA. group_by() define los grupos antes de calcular mean(). En collap(), lo que va después de ~ define los grupos y FUN indica qué calcular. AA en JFK: (10 + 20) / 2 = 15 min. DL en LGA: 10 min. vuelos_validos <- vuelos_ejemplo |> dplyr::filter(!is.na(dep_delay)) por_aeropuerto <- vuelos_validos |> dplyr::group_by(carrier, origin) |> dplyr::summarise( vuelos_con_dato = dplyr::n(), atraso_promedio_min = mean(dep_delay), .groups = \"drop\" ) por_aeropuerto Quedan cuatro filas. Para AA en JFK, vuelos_con_dato vale 2 y el promedio es 15 minutos. Para DL en LGA, el conteo vale 1 y el promedio es 10 minutos. Dentro del paquete collapse, collap() también resume datos por grupo. En la fórmula, a la izquierda de ~ van las columnas que se resumen y a la derecha, las variables de agrupación. FUN indica el cálculo. collapse::collap( vuelos_validos, dep_delay ~ carrier + origin, FUN = collapse::fmean ) Este bloque devuelve los mismos cuatro promedios en la columna dep_delay. En el primer bloque, summarise() también incluye el conteo de vuelos. Pasar de formato largo a ancho con pivot_wider() En por_aeropuerto, cada combinación de aerolínea y aeropuerto ocupa una fila. Para comparar JFK y LGA lado a lado, usamos carrier como identificador de fila, origin como fuente de los nombres de columnas y el promedio para llenar las celdas. Las cuatro filas del formato largo se convierten en dos. JFK y LGA pasan de valores de origin a nombres de columnas. Cada promedio conserva su aerolínea y aeropuerto. Ver código completo de la ficha largo <- data.frame( carrier = c(\"AA\", \"AA\", \"DL\", \"DL\"), origin = c(\"JFK\", \"LGA\", \"JFK\", \"LGA\"), minutos = c(15, -5, 30, 10) ) # Para código nuevo ancho <- tidyr::pivot_wider( largo, id_cols = carrier, names_from = origin, values_from = minutos ) print(ancho) # Equivalente en código anterior print(tidyr::spread( largo, key = origin, value = minutos )) id_cols conserva una fila por carrier. names_from toma JFK y LGA de origin para nombrar las columnas. values_from coloca los minutos en las celdas. En spread(), key y value cumplen esos mismos papeles. Los promedios de AA, 15 y −5, quedan en la misma fila. promedios <- por_aeropuerto |> dplyr::select(carrier, origin, atraso_promedio_min) ancho <- promedios |> tidyr::pivot_wider( id_cols = carrier, names_from = origin, values_from = atraso_promedio_min ) ancho carrier JFK LGA AA 15 −5 DL 30 10 Cada celda necesita un solo valor. En los datos iniciales, AA tiene dos vuelos en JFK, de modo que primero calculamos su promedio. Si falta una combinación de aerolínea y aeropuerto, la celda queda como NA por defecto. Un cero indicaría un promedio de cero minutos. En código anterior, es común encontrar spread() para este paso: tidyr::spread(promedios, key = origin, value = atraso_promedio_min) Volver a formato largo con gather() y pivot_longer() gather() reúne las columnas JFK y LGA. Los nombres de las columnas van a origin y los números van a atraso_promedio_min. carrier sigue identificando la aerolínea. JFK y LGA pasan de encabezados a valores de origin. Los minutos van en una sola columna. AA pasa a ocupar dos filas, una por aeropuerto. Ver código completo de la ficha ancho <- data.frame( carrier = c(\"AA\", \"DL\"), JFK = c(15, 30), LGA = c(-5, 10) ) # Para código nuevo largo <- tidyr::pivot_longer( ancho, cols = c(JFK, LGA), names_to = \"origin\", values_to = \"minutos\" ) print(largo) # Equivalente en código anterior print(tidyr::gather( ancho, \"origin\", \"minutos\", JFK, LGA )) cols selecciona las columnas que bajan a filas. names_to guarda sus nombres en origin. values_to coloca sus valores en minutos. En gather(), los dos textos nombran esas columnas. Salida de pivot_longer(). gather() puede ordenar las filas de otro modo. largo_gather <- ancho |> tidyr::gather( key = \"origin\", value = \"atraso_promedio_min\", JFK, LGA ) largo_gather Para código nuevo, usen pivot_longer(). Hace la misma transformación. El orden de las filas puede variar, así que ordenamos las dos tablas por aerolínea y aeropuerto antes de compararlas. largo <- ancho |> tidyr::pivot_longer( cols = c(JFK, LGA), names_to = \"origin\", values_to = \"atraso_promedio_min\" ) dplyr::arrange(largo, carrier, origin) dplyr::arrange(largo_gather, carrier, origin) Ambas tablas tienen cuatro filas y tres columnas. Cada fila contiene el promedio de una combinación de aerolínea y aeropuerto. Separar y unir columnas separate() divide los valores de una columna en varias partes sin cambiar el número de filas. Para código nuevo, separate_wider_delim() permite indicar el delimitador de forma explícita. unite() realiza la operación inversa cuando las partes se pueden recombinar con el mismo separador. rutas <- data.frame(codigo = c(\"AA-JFK\", \"DL-LGA\")) # En scripts anteriores separadas <- tidyr::separate( rutas, codigo, into = c(\"carrier\", \"origin\"), sep = \"-\" ) # Para código nuevo tidyr::separate_wider_delim( rutas, codigo, delim = \"-\", names = c(\"carrier\", \"origin\") ) # Una etiqueta por fila tidyr::unite(separadas, codigo, carrier, origin, sep = \"-\") La primera ruta se divide en AA y JFK. Al reunir ambas columnas con un guion, se recupera AA-JFK. Referencia de separación · Referencia de unión. Unir valores de texto con paste(..., collapse = ...) En R base, collapse también es un argumento de paste(). sep une las columnas elemento por elemento y collapse junta todas las etiquetas en un solo texto. sep une AA con cada aeropuerto usando un guion. collapse separa las etiquetas con una coma y un espacio para obtener «AA-JFK, AA-LGA». Ver código completo de la ficha vuelos <- data.frame( carrier = c(\"AA\", \"AA\"), origin = c(\"JFK\", \"LGA\") ) etiquetas <- paste( vuelos$carrier, vuelos$origin, sep = \"-\" ) print(etiquetas) texto <- paste(etiquetas, collapse = \", \") print(texto) sep pone un guion entre los valores de cada fila. collapse pone una coma y un espacio entre las etiquetas resultantes. Dos etiquetas se convierten en una sola cadena de texto. etiquetas <- paste(promedios$carrier, promedios$origin, sep = \"-\") etiquetas paste(etiquetas, collapse = \", \") La salida final es \"AA-JFK, AA-LGA, DL-JFK, DL-LGA\". Esto sirve para escribir una lista de grupos en un reporte. Ejercicios de práctica Antes de correr el código, predigan cuántas filas quedarán al resumir por origin solamente. Calculen el conteo y el promedio de cada aeropuerto. En vuelos_ejemplo, cambien el último 10 por NA. Repitan el resumen con los datos válidos y luego el paso a formato ancho. Expliquen qué aparece en la celda de DL y LGA y por qué. Vuelvan a la tabla ancho original. Usen pivot_longer() para pasar solo JFK al formato largo. ¿Cuántas filas obtienen y qué pasa con la columna LGA? Agreguen UA-EWR a rutas. Comprueben que pueden separar y recuperar el código y que la tabla conserva el mismo número de filas. Para practicar después de clase. Apliquen el flujo a nycflights13::flights. Filtren JFK y LGA, excluyan los atrasos ausentes y calculen el conteo y el promedio por aerolínea y aeropuerto. Hagan una tabla ancha de promedios y nombren una aerolínea que puedan comparar entre ambos aeropuertos. Incluyan los conteos al interpretar sus promedios. Respuestas para comprobar los ejercicios 1 a 4 Dos filas. JFK tiene 3 vuelos y un promedio de 20 minutos. LGA tiene 2 vuelos y un promedio de 2,5 minutos. DL–LGA queda como NA porque todos los atrasos de esa combinación están ausentes. Tras el filtro quedan tres combinaciones con datos. Dos filas, una por aerolínea. Solo JFK se recoge en origin y LGA permanece como columna. Las tres filas permanecen. El nuevo código se divide en UA y EWR y se recupera al unir ambas columnas. Para estudiar las funciones con más ejemplos, consulten la documentación de tidyr, collapse y paste() en R base."
   },
   {
-    "objectID": "leccion-2.html#clase-5-práctica-extra-con-los-vuelos-de-jfk",
-    "href": "leccion-2.html#clase-5-práctica-extra-con-los-vuelos-de-jfk",
-    "title": "Clase 5. Analizando datos: los vuelos",
-    "section": "Clase 5 · Práctica extra con los vuelos de JFK",
-    "text": "Clase 5 · Práctica extra con los vuelos de JFK\nDescargar la práctica de la clase 5.\n\nEn parejas, repitan el análisis únicamente para vuelos de JFK. Agreguen origin == \"JFK\" al filtro inicial.\nConserven las aerolíneas con al menos 100 vuelos con dato y muestren las cinco con mayor promedio. Decidan dónde va cada filtro y expliquen por qué.\nComparen la primera fila con la del ejemplo de todos los aeropuertos. Reporten código de aerolínea, promedio en minutos y número de vuelos.\nPara cerrar. Escriba qué calcula n() y qué calcula mean(dep_delay)."
+    "objectID": "leccion-2.html#esperas-en-el-festival",
+    "href": "leccion-2.html#esperas-en-el-festival",
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Esperas en el festival",
+    "text": "Esperas en el festival En parejas, del minuto 105 al 120. Usen la tabla festival del laboratorio. Obtengan la hora de llegada y calculen, por hora, el número de llegadas y las esperas mayores a 15 minutos. Dividan las esperas largas entre todas las llegadas de la hora, ya que en este ejemplo todas tienen tiempo de espera registrado. Comparen la hora con más esperas largas y la hora con la mayor proporción. Anoten el conteo y el denominador de cada una. Datos y ejemplo del festival."
   },
   {
     "objectID": "leccion-2.html#clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos",
     "href": "leccion-2.html#clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos",
-    "title": "Clase 5. Analizando datos: los vuelos",
-    "section": "Clase 5 · Práctica de 10 minutos. ¿Qué cambia al incluir exactamente 15 minutos?",
-    "text": "Clase 5 · Práctica de 10 minutos. ¿Qué cambia al incluir exactamente 15 minutos?\nEn parejas, del minuto 120 al 130. Usen la tabla festival con los tiempos de espera.\nDescargar en R la práctica de la clase 5.\n\n2 min. Revisen festival y localicen la espera de exactamente 15 minutos.\n3 min. Agrupen por hora. Cuenten todas las llegadas y cuántas esperas cumplen cada umbral: &gt; 15 y &gt;= 15.\n3 min. Calculen ambas proporciones usando como denominador todas las llegadas de cada hora.\n2 min. Identifiquen la hora donde cambia la proporción y expliquen qué registro lo causa.\n\nEntreguen la tabla con los conteos y las proporciones. En una oración, expliquen qué cambió al incluir las esperas de 15 minutos."
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Práctica de 10 minutos con el umbral de 15 minutos",
+    "text": "Práctica de 10 minutos con el umbral de 15 minutos En parejas, del minuto 120 al 130. Usen la tabla festival con los tiempos de espera. Descargar en R la práctica de la clase 5. 2 min. Revisen festival y localicen la espera de exactamente 15 minutos. 3 min. Agrupen por hora. Cuenten todas las llegadas y cuántas esperas cumplen cada umbral: > 15 y >= 15. 3 min. Calculen ambas proporciones usando como denominador todas las llegadas de cada hora. 2 min. Identifiquen la hora donde cambia la proporción y expliquen qué registro lo causa. Entreguen la tabla con los conteos y las proporciones. En una oración, expliquen qué cambió al incluir las esperas de 15 minutos."
+  },
+  {
+    "objectID": "leccion-2.html#filtros-antes-y-despues",
+    "href": "leccion-2.html#filtros-antes-y-despues",
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Filtros antes y después de resumir",
+    "text": "Filtros antes y después de resumir En parejas, del minuto 130 al 140. Vuelvan a pedidos_limpios y turnos. Apliquen el umbral de ₡6 000 al ingreso por pedido y después al ingreso total por turno. Expliquen en qué cambia lo que representa una fila en cada resultado. Relacionen la comparación con el festival. Si filtran primero las esperas largas, pierden las llegadas que hacen falta para calcular el denominador. Código de la cafetería."
+  },
+  {
+    "objectID": "leccion-2.html#cierre-de-la-sesion",
+    "href": "leccion-2.html#cierre-de-la-sesion",
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Cierre de la sesión",
+    "text": "Cierre de la sesión Reflexión individual, del minuto 140 al 150. Expliquen qué representan n() y mean(dep_delay) en una fila del resumen de vuelos. Indiquen dónde se aplica el mínimo de 100 vuelos por aerolínea. Indiquen qué sucede con los encabezados y con los valores al pasar de formato ancho a largo. Den un ejemplo con JFK y LGA. Revisen qué variante del Trabajo grupal II les corresponde y qué deben entregar. Esta lección adapta el contenido de la presentación de la Semana 5. Referencias de consulta: tidyr, stringr y lubridate."
   },
   {
     "objectID": "leccion-2.html#clase-5-trabajo-grupal-ii",
     "href": "leccion-2.html#clase-5-trabajo-grupal-ii",
-    "title": "Clase 5. Analizando datos: los vuelos",
-    "section": "Clase 5 · Trabajo grupal II",
-    "text": "Trabajo grupal II: tres ejercicios de preparación, resumen y reorganización. Plantillas de cafetería y festival."
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Trabajo grupal II",
+    "text": "Trabajo grupal II Resuelvan solo la variante asignada. Cada opción tiene tres ejercicios de preparación, resumen y comunicación de resultados. Los enunciados, las dependencias y la rúbrica de 10 puntos están en la página de cada variante. Instrucciones de cafetería · Plantilla en R. Instrucciones del festival · Plantilla en R."
+  },
+  {
+    "objectID": "leccion-2.html#clase-5-práctica-extra-con-los-vuelos-de-jfk",
+    "href": "leccion-2.html#clase-5-práctica-extra-con-los-vuelos-de-jfk",
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Práctica adicional con vuelos de JFK",
+    "text": "Práctica adicional con vuelos de JFK Descargar la práctica de la clase 5. Repitan el análisis únicamente para vuelos de JFK. Agreguen origin == \"JFK\" al filtro inicial. Conserven las aerolíneas con al menos 100 vuelos con dato y muestren las cinco con mayor promedio. Decidan dónde va cada filtro y expliquen por qué. Comparen la primera fila con la del ejemplo de todos los aeropuertos. Reporten código de aerolínea, promedio en minutos y número de vuelos."
   },
   {
     "objectID": "leccion-2.html#clase-5-tarea-opcional-sobre-los-atrasos-de-vuelos",
     "href": "leccion-2.html#clase-5-tarea-opcional-sobre-los-atrasos-de-vuelos",
-    "title": "Clase 5. Analizando datos: los vuelos",
-    "section": "Clase 5 · Tarea opcional sobre los atrasos de vuelos",
-    "text": "Clase 5 · Tarea opcional sobre los atrasos de vuelos\nDescargar en R: Retrasos de vuelos\nTiempo estimado: 40–50 minutos. Elija LGA o EWR. Compare por aerolínea el promedio y la mediana del retraso de salida, usando los vuelos con dato registrado, y conserve los grupos de al menos 100 vuelos. Entregue el script, una tabla con las cinco aerolíneas de mayor promedio y un párrafo que interprete el promedio y la mediana de la primera fila. Puede exportar la tabla con write.csv(tabla, \"retrasos.csv\", row.names = FALSE).\n\n\n\nCriterio\nPuntos\n\n\n\n\nFiltros y manejo de valores ausentes\n3\n\n\nTabla con conteo, promedio, mediana y orden correcto\n4\n\n\nInterpretación contextualizada\n3\n\n\nTotal\n10\n\n\n\nO’Reilly · Data Transformation"
+    "title": "Clase 5. Preparación y análisis de datos en R",
+    "section": "Tarea opcional sobre los atrasos de vuelos",
+    "text": "Tarea opcional sobre los atrasos de vuelos Descargar en R: Retrasos de vuelos Tiempo estimado: 40–50 minutos. Elija LGA o EWR. Compare por aerolínea el promedio y la mediana del retraso de salida, usando los vuelos con dato registrado, y conserve los grupos de al menos 100 vuelos. Entregue el script, una tabla con las cinco aerolíneas de mayor promedio y un párrafo que interprete el promedio y la mediana de la primera fila. Puede exportar la tabla con write.csv(tabla, \"retrasos.csv\", row.names = FALSE). Criterio Puntos Filtros y manejo de valores ausentes 3 Tabla con conteo, promedio, mediana y orden correcto 4 Interpretación contextualizada 3 Total 10 O’Reilly · Data Transformation"
   },
   {
     "objectID": "trabajo-grupal-1.html",

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Clase 5. Analizando datos: los vuelos – Introducción a R</title>
+<title>Clase 5. Preparación y análisis de datos en R – Introducción a R</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -172,14 +172,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">En esta página</h2>
    
   <ul>
-  <li><a href="#agenda" id="toc-agenda" class="nav-link active" data-scroll-target="#agenda">Agenda</a></li>
-  <li><a href="#qué-vamos-a-usar-en-clase" id="toc-qué-vamos-a-usar-en-clase" class="nav-link" data-scroll-target="#qué-vamos-a-usar-en-clase">Qué vamos a usar en clase</a></li>
-  <li><a href="#saquemos-el-atraso-promedio-por-aerolínea" id="toc-saquemos-el-atraso-promedio-por-aerolínea" class="nav-link" data-scroll-target="#saquemos-el-atraso-promedio-por-aerolínea">Saquemos el atraso promedio por aerolínea</a></li>
-  <li><a href="#practica-resumir-y-reorganizar" id="toc-practica-resumir-y-reorganizar" class="nav-link" data-scroll-target="#practica-resumir-y-reorganizar">Práctica guiada: resumir y reorganizar los atrasos</a></li>
-  <li><a href="#clase-5-práctica-extra-con-los-vuelos-de-jfk" id="toc-clase-5-práctica-extra-con-los-vuelos-de-jfk" class="nav-link" data-scroll-target="#clase-5-práctica-extra-con-los-vuelos-de-jfk">Clase 5 · Práctica extra con los vuelos de JFK</a></li>
-  <li><a href="#clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos" id="toc-clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos" class="nav-link" data-scroll-target="#clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos">Clase 5 · Práctica de 10 minutos. ¿Qué cambia al incluir exactamente 15 minutos?</a></li>
-  <li><a href="#clase-5-trabajo-grupal-ii" id="toc-clase-5-trabajo-grupal-ii" class="nav-link" data-scroll-target="#clase-5-trabajo-grupal-ii">Clase 5 · Trabajo grupal II</a></li>
-  <li><a href="#clase-5-tarea-opcional-sobre-los-atrasos-de-vuelos" id="toc-clase-5-tarea-opcional-sobre-los-atrasos-de-vuelos" class="nav-link" data-scroll-target="#clase-5-tarea-opcional-sobre-los-atrasos-de-vuelos">Clase 5 · Tarea opcional sobre los atrasos de vuelos</a></li>
+  <li><a href="#qué-vamos-a-usar-en-clase" id="toc-qué-vamos-a-usar-en-clase" class="nav-link active" data-scroll-target="#qué-vamos-a-usar-en-clase">Antes de empezar</a></li>
+  <li><a href="#agenda" id="toc-agenda" class="nav-link" data-scroll-target="#agenda">Agenda de la sesión</a></li>
+  <li><a href="#saquemos-el-atraso-promedio-por-aerolínea" id="toc-saquemos-el-atraso-promedio-por-aerolínea" class="nav-link" data-scroll-target="#saquemos-el-atraso-promedio-por-aerolínea">Atrasos de vuelos por aerolínea</a></li>
+  <li><a href="#limpieza-de-texto" id="toc-limpieza-de-texto" class="nav-link" data-scroll-target="#limpieza-de-texto">Limpieza de texto</a></li>
+  <li><a href="#fechas-y-horas" id="toc-fechas-y-horas" class="nav-link" data-scroll-target="#fechas-y-horas">Fechas y horas</a></li>
+  <li><a href="#practica-resumir-y-reorganizar" id="toc-practica-resumir-y-reorganizar" class="nav-link" data-scroll-target="#practica-resumir-y-reorganizar">Práctica guiada de reorganización de tablas</a></li>
+  <li><a href="#esperas-en-el-festival" id="toc-esperas-en-el-festival" class="nav-link" data-scroll-target="#esperas-en-el-festival">Esperas en el festival</a></li>
+  <li><a href="#clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos" id="toc-clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos" class="nav-link" data-scroll-target="#clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos">Práctica de 10 minutos con el umbral de 15 minutos</a></li>
+  <li><a href="#filtros-antes-y-despues" id="toc-filtros-antes-y-despues" class="nav-link" data-scroll-target="#filtros-antes-y-despues">Filtros antes y después de resumir</a></li>
+  <li><a href="#cierre-de-la-sesion" id="toc-cierre-de-la-sesion" class="nav-link" data-scroll-target="#cierre-de-la-sesion">Cierre de la sesión</a></li>
+  <li><a href="#clase-5-trabajo-grupal-ii" id="toc-clase-5-trabajo-grupal-ii" class="nav-link" data-scroll-target="#clase-5-trabajo-grupal-ii">Trabajo grupal II</a></li>
+  <li><a href="#clase-5-práctica-extra-con-los-vuelos-de-jfk" id="toc-clase-5-práctica-extra-con-los-vuelos-de-jfk" class="nav-link" data-scroll-target="#clase-5-práctica-extra-con-los-vuelos-de-jfk">Práctica adicional con vuelos de JFK</a></li>
+  <li><a href="#clase-5-tarea-opcional-sobre-los-atrasos-de-vuelos" id="toc-clase-5-tarea-opcional-sobre-los-atrasos-de-vuelos" class="nav-link" data-scroll-target="#clase-5-tarea-opcional-sobre-los-atrasos-de-vuelos">Tarea opcional sobre los atrasos de vuelos</a></li>
   </ul>
 </nav>
     </div>
@@ -188,7 +193,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Clase 5. Analizando datos: los vuelos</h1>
+<h1 class="title">Clase 5. Preparación y análisis de datos en R</h1>
 </div>
 
 
@@ -205,82 +210,91 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>¿Qué aerolínea se atrasó más en promedio? Para empezar, imagine dos aerolíneas. Una suma 60 minutos de atraso en 2 vuelos y la otra suma 100 minutos en 10 vuelos. Saque los dos promedios. Luego repita la idea con vuelos que salieron de Nueva York en 2013. Si <code>dep_delay</code> es negativo, el vuelo salió antes de la hora prevista.</p>
-<p><a href="./diapositivas-2.html">Ver las diapositivas</a>.</p>
+<p>En esta sesión prepararemos tablas para responder preguntas sobre vuelos, pedidos y tiempos de espera. Al final podrán limpiar texto con <code>stringr</code>, interpretar fechas y horas con <code>lubridate</code>, reorganizar columnas y filas con <code>tidyr</code> y explicar qué significan los conteos, promedios y proporciones obtenidos.</p>
+<p><a href="./diapositivas-2.html">Ver las diapositivas de la clase</a>.</p>
+<section id="qué-vamos-a-usar-en-clase" class="level2">
+<h2 class="anchored" data-anchor-id="qué-vamos-a-usar-en-clase">Antes de empezar</h2>
+<p>Usen R 4.1 o posterior. Si les faltan paquetes, ejecuten este bloque una sola vez antes de la sesión.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">install.packages(c(
+  &quot;dplyr&quot;, &quot;tidyr&quot;, &quot;stringr&quot;, &quot;lubridate&quot;, &quot;collapse&quot;, &quot;nycflights13&quot;
+))</code></pre></div><button type="button" class="code-copy-button" aria-label="Copiar al portapapeles" title="Copiar al portapapeles"><i class="bi"></i></button></div>
+<p>Los vuelos vienen en <code>nycflights13</code>. Los demás ejemplos incluyen sus datos en el código o en las plantillas enlazadas desde la página.</p>
+</section>
+
 <section id="agenda" class="level2">
-<h2 class="anchored" data-anchor-id="agenda">Agenda</h2>
-<p>La clase dura dos horas y media. Los enlaces llevan al código y a las instrucciones de cada actividad.</p>
+<h2 class="anchored" data-anchor-id="agenda">Agenda de la sesión</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
+<caption>Secuencia de la sesión de 150 minutos</caption>
 <thead>
 <tr class="header">
-<th>Minutos</th>
-<th>Modalidad</th>
-<th>Actividad</th>
+<th scope="col">Minutos</th>
+<th scope="col">Modalidad</th>
+<th scope="col">Actividad</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>0–10</td>
-<td>Para empezar</td>
-<td>Calculen los promedios de los dos grupos ficticios de vuelos y comparen sus tamaños.</td>
+<td>Inicio</td>
+<td><a href="#saquemos-el-atraso-promedio-por-aerolínea">Promedios a mano. Identifiquen qué representa una fila de vuelos.</a></td>
 </tr>
 <tr class="even">
 <td>10–30</td>
-<td>Con el grupo</td>
-<td><strong>Vuelos.</strong> Filtre retrasos ausentes, agrupe por aerolínea y contraste el conteo con el promedio.</td>
+<td>Demostración</td>
+<td><a href="#saquemos-el-atraso-promedio-por-aerolínea">Atrasos de vuelos. Revisen datos ausentes, conteos y promedios por aerolínea.</a></td>
 </tr>
 <tr class="odd">
-<td>30–50</td>
-<td>Con el grupo</td>
-<td><strong>Cafetería.</strong> Limpie nombres, interprete la fecha y hora, cree turnos y resuma pedidos e ingresos.</td>
+<td>30–40</td>
+<td>Demostración</td>
+<td><a href="#limpieza-de-texto">Texto. Normalicen nombres y reconozcan patrones en la cafetería.</a></td>
 </tr>
 <tr class="even">
+<td>40–50</td>
+<td>Demostración</td>
+<td><a href="#fechas-y-horas">Fechas y horas. Conviertan la fecha del pedido y asignen el turno.</a></td>
+</tr>
+<tr class="odd">
 <td>50–80</td>
-<td>Recreo de 30 minutos</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>80–105</td>
-<td>Trabajo en clase</td>
-<td><strong>Cafetería.</strong> Practiquen condiciones combinadas y comparen un filtro aplicado a pedidos con uno aplicado a turnos resumidos.</td>
+<td>Recreo</td>
+<td>30 minutos.</td>
 </tr>
 <tr class="even">
-<td>105–130</td>
-<td>Trabajo en clase</td>
-<td><strong>Festival.</strong> Calculen conteos y proporciones de esperas largas por hora. Marquen cuántas observaciones hay por hora.</td>
+<td>80–105</td>
+<td>Práctica guiada</td>
+<td><a href="#practica-resumir-y-reorganizar">Reorganicen tablas y practiquen cómo separar y unir columnas.</a></td>
+</tr>
+<tr class="odd">
+<td>105–120</td>
+<td>En parejas</td>
+<td><a href="#esperas-en-el-festival">Festival. Comparen conteos y proporciones por hora.</a></td>
+</tr>
+<tr class="even">
+<td>120–130</td>
+<td>En parejas</td>
+<td><a href="#clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos">Repitan el cálculo incluyendo las esperas de exactamente 15 minutos.</a></td>
 </tr>
 <tr class="odd">
 <td>130–140</td>
-<td>Revisamos los resultados</td>
-<td>Comparen la cafetería (pedidos frente a ingresos) con el festival (conteos frente a proporciones).</td>
+<td>Discusión</td>
+<td><a href="#filtros-antes-y-despues">Comparen el filtro sobre pedidos con el filtro sobre totales por turno.</a></td>
 </tr>
 <tr class="even">
 <td>140–150</td>
-<td>Cierre individual</td>
-<td>Indiquen en qué punto aplicarían el umbral mínimo de un grupo y qué calculan <code>n()</code> y <code>mean()</code>.</td>
+<td>Cierre</td>
+<td><a href="#cierre-de-la-sesion">Respondan las preguntas de salida y revisen la variante del Trabajo grupal II.</a></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="qué-vamos-a-usar-en-clase" class="level2">
-<h2 class="anchored" data-anchor-id="qué-vamos-a-usar-en-clase">Qué vamos a usar en clase</h2>
-<ul>
-<li><strong>Lo vemos en clase.</strong> <a href="./laboratorio-tidyverse.html#cafetería-del-campus">Cafetería del campus</a>.</li>
-<li><strong>Lo hacen en parejas.</strong> <a href="./laboratorio-tidyverse.html#cafetería-del-campus">Filtros de cafetería</a> · <a href="./laboratorio-tidyverse.html#filas-en-un-festival">Filas en un festival</a>.</li>
-<li><strong>Para practicar un poco más.</strong> <a href="./laboratorio-tidyverse.html#cartelera-de-cine">Cartelera de cine</a> · <a href="./laboratorio-tidyverse.html#torneo-de-fútbol">Torneo de fútbol</a> · <a href="./laboratorio-tidyverse.html#reservas-de-tutorías">Reservas de tutorías</a> · <a href="./laboratorio-tidyverse.html#entregas-de-un-comercio">Entregas de un comercio</a> · <a href="./laboratorio-tidyverse.html#asistencia-al-gimnasio">Asistencia al gimnasio</a>.</li>
-</ul>
-</section>
+
 <section id="saquemos-el-atraso-promedio-por-aerolínea" class="level2">
-<h2 class="anchored" data-anchor-id="saquemos-el-atraso-promedio-por-aerolínea">Saquemos el atraso promedio por aerolínea</h2>
+<h2 class="anchored" data-anchor-id="saquemos-el-atraso-promedio-por-aerolínea">Atrasos de vuelos por aerolínea</h2>
+<p><strong>Para empezar.</strong> Una aerolínea suma 60 minutos de atraso en dos vuelos. La otra suma 100 minutos en diez vuelos. Calculen los dos promedios e indiquen qué representa cada denominador.</p>
+<p>Repitan la comparación con vuelos de Nueva York de 2013. Cada fila representa un vuelo. Un <code>dep_delay</code> negativo indica que el vuelo salió antes de la hora prevista.</p>
 <ol type="1">
-<li>Corra el código hasta el conteo de <code>NA</code>. ¿Qué representa una fila y en qué unidad se midió el atraso?</li>
-<li>Aplique el filtro y use <code>nrow()</code> para ver cuántos vuelos quedaron.</li>
-<li>Saque el resumen. ¿Por qué ahora hay una fila por aerolínea? Lean la primera fila en voz alta e incluyan cuántos vuelos se usaron.</li>
+<li>Corran el código hasta el conteo de <code>NA</code>. ¿Qué representa una fila y en qué unidad se midió el atraso?</li>
+<li>Apliquen el filtro y use <code>nrow()</code> para ver cuántos vuelos quedaron.</li>
+<li>Saquen el resumen. ¿Por qué ahora hay una fila por aerolínea? Lean la primera fila en voz alta e incluyan cuántos vuelos se usaron.</li>
 </ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -304,8 +318,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Suponga que una aerolínea tiene tres valores de atraso: −5, 10 y <code>NA</code>. Al quitar el que no tiene dato quedan dos vuelos. Por eso <code>n()</code> da 2 y el promedio es de 2,5 minutos. En los datos completos hacemos ese cálculo por aerolínea y luego ordenamos los promedios. El conteo nos dice cuántos vuelos se usaron en cada uno.</p>
 <p><strong>En parejas.</strong> Miren las dos primeras aerolíneas del resumen. Comparen sus atrasos y cuántos vuelos tiene cada una. Explíquenle a su pareja cuál de las dos filas tiene más observaciones detrás del promedio.</p>
 </section>
+
+<section id="limpieza-de-texto" class="level2">
+<h2 class="anchored" data-anchor-id="limpieza-de-texto">Limpieza de texto</h2>
+<p>Unifiquen los nombres antes de filtrar o agrupar. <code>str_trim()</code> quita espacios en los extremos y <code>str_squish()</code> reduce también los espacios internos. <code>tolower()</code> y <code>toupper()</code> pertenecen a R base. Para nombres con tildes, el ejemplo usa <code>str_to_lower()</code> con el idioma indicado.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">codigos &lt;- c(&quot; sj &quot;, &quot;AL&quot;, &quot;he&quot;)
+limpios &lt;- stringr::str_trim(codigos)
+tolower(limpios)  # &quot;sj&quot; &quot;al&quot; &quot;he&quot;
+toupper(limpios)  # &quot;SJ&quot; &quot;AL&quot; &quot;HE&quot;
+
+stringr::str_pad(c(&quot;7&quot;, &quot;42&quot;), width = 3, pad = &quot;0&quot;)
+
+nombres &lt;- c(&quot; CAFÉ &quot;, &quot;Café frío&quot;, &quot;Repostería&quot;)
+producto &lt;- stringr::str_to_lower(
+  stringr::str_squish(nombres), locale = &quot;es&quot;
+)
+stringr::str_detect(producto, &quot;^café&quot;)  # TRUE TRUE FALSE
+stringr::str_replace(producto, &quot;^café$&quot;, &quot;café negro&quot;)</code></pre></div><button type="button" class="code-copy-button" aria-label="Copiar al portapapeles" title="Copiar al portapapeles"><i class="bi"></i></button></div>
+<p><code>str_pad()</code> completa un ancho mínimo y conserva los códigos como texto. En la búsqueda, <code>^café</code> identifica los nombres que empiezan por «café». Para reemplazar solo «café» exacto, <code>^café$</code> exige también el final del texto.</p>
+<p><strong>En clase.</strong> En la cafetería, encuentren dos formas de escribir un mismo producto antes y después de normalizarlo. <a href="./laboratorio-tidyverse.html#cafetería-del-campus">Ejemplo de la cafetería</a>.</p>
+</section>
+
+<section id="fechas-y-horas" class="level2">
+<h2 class="anchored" data-anchor-id="fechas-y-horas">Fechas y horas</h2>
+<p>Elijan la función según el orden en que aparecen el año (<code>y</code>), el mes (<code>m</code>) y el día (<code>d</code>). Las primeras cuatro expresiones representan el mismo 7 de noviembre. Una fecha como <code>07/11/2026</code> requiere conocer la convención del origen de los datos.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">lubridate::ymd(&quot;2026-11-07&quot;)
+lubridate::ydm(&quot;2026-07-11&quot;)
+lubridate::mdy(&quot;11/07/2026&quot;)
+lubridate::dmy(&quot;07/11/2026&quot;)
+
+lubridate::hm(&quot;08:15&quot;)
+lubridate::hms(&quot;08:15:30&quot;)
+
+z &lt;- &quot;America/Costa_Rica&quot;
+pedido &lt;- lubridate::ymd_hm(&quot;2026-11-07 08:15&quot;, tz = z)
+lubridate::ymd_hms(&quot;2026-11-07 08:15:30&quot;, tz = z)
+lubridate::hour(pedido)                   # 8
+lubridate::wday(pedido, week_start = 1)  # 6, sábado</code></pre></div><button type="button" class="code-copy-button" aria-label="Copiar al portapapeles" title="Copiar al portapapeles"><i class="bi"></i></button></div>
+<p><code>hm()</code> y <code>hms()</code> representan cantidades de horas, minutos y segundos sin fecha. Para registrar cuándo ocurrió un pedido, usen fecha y hora juntas con <code>ymd_hm()</code> o <code>ymd_hms()</code>, según la precisión disponible, e indiquen la zona horaria.</p>
+<p><strong>En clase.</strong> En el caso de la cafetería, conviertan <code>fecha_hora</code>, asignen el turno con la hora y comparen el número de pedidos con el total de ingresos de cada turno. <a href="./laboratorio-tidyverse.html#cafetería-del-campus">Datos y código de la cafetería</a>.</p>
+</section>
+
 <section id="practica-resumir-y-reorganizar" class="level2">
-<h2 class="anchored" data-anchor-id="practica-resumir-y-reorganizar">Práctica guiada: resumir y reorganizar los atrasos</h2>
+<h2 class="anchored" data-anchor-id="practica-resumir-y-reorganizar">Práctica guiada de reorganización de tablas</h2>
+<p><strong>Del minuto 80 al 105.</strong> Partan del resumen de atrasos por aerolínea y aeropuerto. Pónganlo en formato ancho para comparar aeropuertos y vuelvan a formato largo para filtrar o agrupar.</p>
 <p>Una fila puede representar un vuelo, el promedio de una aerolínea o el promedio de una aerolínea en un aeropuerto. Antes de elegir una función, decidan qué representará una fila de la tabla final.</p>
 <p>Usen estos seis vuelos ficticios para poder comprobar los resultados a mano. Corran los bloques en orden. Si les falta algún paquete, instálenlo una sola vez con <code>install.packages(c("dplyr", "tidyr", "collapse"))</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb-vuelos-1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb-vuelos-1-1"><a href="#cb-vuelos-1-1" aria-hidden="true" tabindex="-1"></a>vuelos_ejemplo <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
@@ -484,6 +540,25 @@ print(tidyr::gather(
 <span id="cb-vuelos-7-9"><a href="#cb-vuelos-7-9" aria-hidden="true" tabindex="-1"></a>dplyr<span class="sc">::</span><span class="fu">arrange</span>(largo_gather, carrier, origin)</span></code></pre></div><button type="button" title="Copiar al portapapeles" aria-label="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Ambas tablas tienen cuatro filas y tres columnas. Cada fila contiene el promedio de una combinación de aerolínea y aeropuerto.</p>
 </section>
+<section id="separar-y-unir-columnas" class="level3">
+<h3 class="anchored" data-anchor-id="separar-y-unir-columnas">Separar y unir columnas</h3>
+<p><code>separate()</code> divide los valores de una columna en varias partes sin cambiar el número de filas. Para código nuevo, <code>separate_wider_delim()</code> permite indicar el delimitador de forma explícita. <code>unite()</code> realiza la operación inversa cuando las partes se pueden recombinar con el mismo separador.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">rutas &lt;- data.frame(codigo = c(&quot;AA-JFK&quot;, &quot;DL-LGA&quot;))
+
+# En scripts anteriores
+separadas &lt;- tidyr::separate(
+  rutas, codigo, into = c(&quot;carrier&quot;, &quot;origin&quot;), sep = &quot;-&quot;
+)
+
+# Para código nuevo
+tidyr::separate_wider_delim(
+  rutas, codigo, delim = &quot;-&quot;, names = c(&quot;carrier&quot;, &quot;origin&quot;)
+)
+
+# Una etiqueta por fila
+tidyr::unite(separadas, codigo, carrier, origin, sep = &quot;-&quot;)</code></pre></div><button type="button" class="code-copy-button" aria-label="Copiar al portapapeles" title="Copiar al portapapeles"><i class="bi"></i></button></div>
+<p>La primera ruta se divide en <code>AA</code> y <code>JFK</code>. Al reunir ambas columnas con un guion, se recupera <code>AA-JFK</code>. <a href="https://tidyr.tidyverse.org/reference/separate.html">Referencia de separación</a> · <a href="https://tidyr.tidyverse.org/reference/unite.html">Referencia de unión</a>.</p>
+</section>
 <section id="unir-texto-con-collapse" class="level3">
 <h3 class="anchored" data-anchor-id="unir-texto-con-collapse">Unir valores de texto con <code>paste(..., collapse = ...)</code></h3>
 <p>En R base, <code>collapse</code> también es un argumento de <code>paste()</code>. <code>sep</code> une las columnas elemento por elemento y <code>collapse</code> junta todas las etiquetas en un solo texto.</p>
@@ -521,33 +596,32 @@ print(texto)</code></pre></div><button type="button" title="Copiar al portapapel
 <li>Antes de correr el código, predigan cuántas filas quedarán al resumir por <code>origin</code> solamente. Calculen el conteo y el promedio de cada aeropuerto.</li>
 <li>En <code>vuelos_ejemplo</code>, cambien el último <code>10</code> por <code>NA</code>. Repitan el resumen con los datos válidos y luego el paso a formato ancho. Expliquen qué aparece en la celda de DL y LGA y por qué.</li>
 <li>Vuelvan a la tabla <code>ancho</code> original. Usen <code>pivot_longer()</code> para pasar solo <code>JFK</code> al formato largo. ¿Cuántas filas obtienen y qué pasa con la columna <code>LGA</code>?</li>
-<li>Apliquen el flujo a <code>nycflights13::flights</code>. Filtren JFK y LGA, excluyan los atrasos ausentes y calculen el conteo y el promedio por aerolínea y aeropuerto. Hagan una tabla ancha de promedios y nombren una aerolínea que puedan comparar entre ambos aeropuertos. Incluyan los conteos al interpretar sus promedios.</li>
+<li>Agreguen <code>UA-EWR</code> a <code>rutas</code>. Comprueben que pueden separar y recuperar el código y que la tabla conserva el mismo número de filas.</li>
+<li><strong>Para practicar después de clase.</strong> Apliquen el flujo a <code>nycflights13::flights</code>. Filtren JFK y LGA, excluyan los atrasos ausentes y calculen el conteo y el promedio por aerolínea y aeropuerto. Hagan una tabla ancha de promedios y nombren una aerolínea que puedan comparar entre ambos aeropuertos. Incluyan los conteos al interpretar sus promedios.</li>
 </ol>
 <details>
 <summary>
-Respuestas para comprobar los ejercicios 1 a 3
+Respuestas para comprobar los ejercicios 1 a 4
 </summary>
 <ol type="1">
 <li>Dos filas. JFK tiene 3 vuelos y un promedio de 20 minutos. LGA tiene 2 vuelos y un promedio de 2,5 minutos.</li>
 <li>DL–LGA queda como <code>NA</code> porque todos los atrasos de esa combinación están ausentes. Tras el filtro quedan tres combinaciones con datos.</li>
 <li>Dos filas, una por aerolínea. Solo JFK se recoge en <code>origin</code> y <code>LGA</code> permanece como columna.</li>
+<li>Las tres filas permanecen. El nuevo código se divide en <code>UA</code> y <code>EWR</code> y se recupera al unir ambas columnas.</li>
 </ol>
 </details>
 <p>Para estudiar las funciones con más ejemplos, consulten la documentación de <a href="https://tidyr.tidyverse.org/articles/pivot.html">tidyr</a>, <a href="https://cran.r-project.org/web/packages/collapse/refman/collapse.html#collap">collapse</a> y <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/paste.html"><code>paste()</code> en R base</a>.</p>
 </section>
 </section>
-<section id="clase-5-práctica-extra-con-los-vuelos-de-jfk" class="level2">
-<h2 class="anchored" data-anchor-id="clase-5-práctica-extra-con-los-vuelos-de-jfk">Clase 5 · Práctica extra con los vuelos de JFK</h2>
-<p><a href="practica-2.R">Descargar la práctica de la clase 5</a>.</p>
-<ol type="1">
-<li>En parejas, repitan el análisis únicamente para vuelos de JFK. Agreguen <code>origin == "JFK"</code> al filtro inicial.</li>
-<li>Conserven las aerolíneas con al menos 100 vuelos con dato y muestren las cinco con mayor promedio. Decidan dónde va cada filtro y expliquen por qué.</li>
-<li>Comparen la primera fila con la del ejemplo de todos los aeropuertos. Reporten código de aerolínea, promedio en minutos y número de vuelos.</li>
-<li><strong>Para cerrar.</strong> Escriba qué calcula <code>n()</code> y qué calcula <code>mean(dep_delay)</code>.</li>
-</ol>
+
+<section id="esperas-en-el-festival" class="level2">
+<h2 class="anchored" data-anchor-id="esperas-en-el-festival">Esperas en el festival</h2>
+<p><strong>En parejas, del minuto 105 al 120.</strong> Usen la tabla <code>festival</code> del laboratorio. Obtengan la hora de llegada y calculen, por hora, el número de llegadas y las esperas mayores a 15 minutos. Dividan las esperas largas entre todas las llegadas de la hora, ya que en este ejemplo todas tienen tiempo de espera registrado.</p>
+<p>Comparen la hora con más esperas largas y la hora con la mayor proporción. Anoten el conteo y el denominador de cada una. <a href="./laboratorio-tidyverse.html#filas-en-un-festival">Datos y ejemplo del festival</a>.</p>
 </section>
+
 <section id="clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos" class="level2">
-<h2 class="anchored" data-anchor-id="clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos">Clase 5 · Práctica de 10 minutos. ¿Qué cambia al incluir exactamente 15 minutos?</h2>
+<h2 class="anchored" data-anchor-id="clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos">Práctica de 10 minutos con el umbral de 15 minutos</h2>
 <p><strong>En parejas, del minuto 120 al 130.</strong> Usen la tabla <code>festival</code> con los tiempos de espera.</p>
 <p><a href="practica-breve-5.R" download="practica-breve-5.R">Descargar en R la práctica de la clase 5</a>.</p>
 <ol type="1">
@@ -558,16 +632,45 @@ Respuestas para comprobar los ejercicios 1 a 3
 </ol>
 <p>Entreguen la tabla con los conteos y las proporciones. En una oración, expliquen qué cambió al incluir las esperas de 15 minutos.</p>
 </section>
-<section id="clase-5-trabajo-grupal-ii" class="level2">
-<h2 class="anchored" data-anchor-id="clase-5-trabajo-grupal-ii">Clase 5 · Trabajo grupal II</h2>
-<p>Resuelvan solo la variante asignada. Cada variante tiene tres ejercicios: preparar los datos, resumirlos y comunicar los resultados.</p>
-<p><strong>Cafetería en días hábiles y fin de semana</strong></p>
-<p><a href="tarea-5.R" download="tarea-5.R">Descargar plantilla en R. Trabajo grupal II</a></p>
-<p><a href="tarea-5-festival.R" download="tarea-5-festival.R">Descargar en R: Filas en el festival</a></p>
-<p>Consulten los pasos y la rúbrica de 10 puntos de la <a href="./laboratorio-tidyverse.html#cafetería-días-hábiles-y-fin-de-semana">cafetería</a> o de la <a href="./laboratorio-tidyverse.html#festival-frecuencia-y-demora-típica">variante del festival</a>.</p>
+
+<section id="filtros-antes-y-despues" class="level2">
+<h2 class="anchored" data-anchor-id="filtros-antes-y-despues">Filtros antes y después de resumir</h2>
+<p><strong>En parejas, del minuto 130 al 140.</strong> Vuelvan a <code>pedidos_limpios</code> y <code>turnos</code>. Apliquen el umbral de ₡6 000 al ingreso por pedido y después al ingreso total por turno. Expliquen en qué cambia lo que representa una fila en cada resultado.</p>
+<p>Relacionen la comparación con el festival. Si filtran primero las esperas largas, pierden las llegadas que hacen falta para calcular el denominador. <a href="./laboratorio-tidyverse.html#cafetería-del-campus">Código de la cafetería</a>.</p>
 </section>
+
+<section id="cierre-de-la-sesion" class="level2">
+<h2 class="anchored" data-anchor-id="cierre-de-la-sesion">Cierre de la sesión</h2>
+<p><strong>Reflexión individual, del minuto 140 al 150.</strong></p>
+<ol type="1">
+<li>Expliquen qué representan <code>n()</code> y <code>mean(dep_delay)</code> en una fila del resumen de vuelos. Indiquen dónde se aplica el mínimo de 100 vuelos por aerolínea.</li>
+<li>Indiquen qué sucede con los encabezados y con los valores al pasar de formato ancho a largo. Den un ejemplo con <code>JFK</code> y <code>LGA</code>.</li>
+<li>Revisen qué variante del Trabajo grupal II les corresponde y qué deben entregar.</li>
+</ol>
+<p>Esta lección adapta el contenido de la presentación de la Semana 5. Referencias de consulta: <a href="https://tidyr.tidyverse.org/articles/pivot.html">tidyr</a>, <a href="https://stringr.tidyverse.org/reference/">stringr</a> y <a href="https://lubridate.tidyverse.org/reference/index.html">lubridate</a>.</p>
+</section>
+
+<section id="clase-5-trabajo-grupal-ii" class="level2">
+<h2 class="anchored" data-anchor-id="clase-5-trabajo-grupal-ii">Trabajo grupal II</h2>
+<p>Resuelvan solo la variante asignada. Cada opción tiene tres ejercicios de preparación, resumen y comunicación de resultados. Los enunciados, las dependencias y la rúbrica de 10 puntos están en la página de cada variante.</p>
+<ul>
+<li><a href="./laboratorio-tidyverse.html#cafetería-días-hábiles-y-fin-de-semana">Instrucciones de cafetería</a> · <a href="tarea-5.R" download="tarea-5.R">Plantilla en R</a>.</li>
+<li><a href="./laboratorio-tidyverse.html#festival-frecuencia-y-demora-típica">Instrucciones del festival</a> · <a href="tarea-5-festival.R" download="tarea-5-festival.R">Plantilla en R</a>.</li>
+</ul>
+</section>
+
+<section id="clase-5-práctica-extra-con-los-vuelos-de-jfk" class="level2">
+<h2 class="anchored" data-anchor-id="clase-5-práctica-extra-con-los-vuelos-de-jfk">Práctica adicional con vuelos de JFK</h2>
+<p><a href="practica-2.R">Descargar la práctica de la clase 5</a>.</p>
+<ol type="1">
+<li>Repitan el análisis únicamente para vuelos de JFK. Agreguen <code>origin == "JFK"</code> al filtro inicial.</li>
+<li>Conserven las aerolíneas con al menos 100 vuelos con dato y muestren las cinco con mayor promedio. Decidan dónde va cada filtro y expliquen por qué.</li>
+<li>Comparen la primera fila con la del ejemplo de todos los aeropuertos. Reporten código de aerolínea, promedio en minutos y número de vuelos.</li>
+</ol>
+</section>
+
 <section id="clase-5-tarea-opcional-sobre-los-atrasos-de-vuelos" class="level2">
-<h2 class="anchored" data-anchor-id="clase-5-tarea-opcional-sobre-los-atrasos-de-vuelos">Clase 5 · Tarea opcional sobre los atrasos de vuelos</h2>
+<h2 class="anchored" data-anchor-id="clase-5-tarea-opcional-sobre-los-atrasos-de-vuelos">Tarea opcional sobre los atrasos de vuelos</h2>
 <p><a href="tarea-5-vuelos.R" download="tarea-5-vuelos.R">Descargar en R: Retrasos de vuelos</a></p>
 <p><strong>Tiempo estimado: 40–50 minutos.</strong> Elija LGA o EWR. Compare por aerolínea el promedio y la mediana del retraso de salida, usando los vuelos con dato registrado, y conserve los grupos de al menos 100 vuelos. Entregue el script, una tabla con las cinco aerolíneas de mayor promedio y un párrafo que interprete el promedio y la mediana de la primera fila. Puede exportar la tabla con <code>write.csv(tabla, "retrasos.csv", row.names = FALSE)</code>.</p>
 <table class="caption-top table">

@@ -9,7 +9,7 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.8.27">
 
-  <title>Introducción a R – Clase 5. Analizando datos: los vuelos</title>
+  <title>Introducción a R – Clase 5. Preparación y análisis de datos en R</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -192,7 +192,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Clase 5. Analizando datos: los vuelos</h1>
+  <h1 class="title">Clase 5. Preparación y análisis de datos en R</h1>
   <p class="subtitle">Introducción a R</p>
 
 <div class="quarto-title-authors">
@@ -204,38 +204,50 @@
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Minutos</th>
-<th>Actividad</th>
+<th scope="col">Minutos</th>
+<th scope="col">Actividad</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>0–10</td>
-<td>Promedios a mano</td>
+<td>Inicio y promedios a mano</td>
 </tr>
 <tr class="even">
 <td>10–30</td>
-<td>Con el grupo, vuelos</td>
+<td>Vuelos y resúmenes por aerolínea</td>
 </tr>
 <tr class="odd">
-<td>30–50</td>
-<td>Con el grupo, cafetería</td>
+<td>30–40</td>
+<td>Limpieza de texto</td>
 </tr>
 <tr class="even">
+<td>40–50</td>
+<td>Fechas y horas en la cafetería</td>
+</tr>
+<tr class="odd">
 <td>50–80</td>
-<td>Recreo de 30 minutos</td>
-</tr>
-<tr class="odd">
-<td>80–105</td>
-<td>Práctica · filtros de cafetería</td>
+<td>Recreo</td>
 </tr>
 <tr class="even">
-<td>105–130</td>
-<td>Práctica · festival</td>
+<td>80–105</td>
+<td>Reorganización de tablas</td>
 </tr>
 <tr class="odd">
-<td>130–150</td>
-<td>Revisamos los resultados y salida individual</td>
+<td>105–120</td>
+<td>Conteos y proporciones del festival</td>
+</tr>
+<tr class="even">
+<td>120–130</td>
+<td>Práctica de los 15 minutos</td>
+</tr>
+<tr class="odd">
+<td>130–140</td>
+<td>Filtros por pedido y por turno</td>
+</tr>
+<tr class="even">
+<td>140–150</td>
+<td>Cierre y Trabajo grupal II</td>
 </tr>
 </tbody>
 </table>
@@ -370,6 +382,12 @@
 <h2>En parejas: comparemos dos aerolíneas</h2>
 <p>Usen las dos primeras filas del resumen. Lean el atraso promedio y cuántos vuelos se usaron en cada caso. ¿Qué se perdería si quitáramos el conteo de la tabla?</p>
 </section>
+<section id="texto-y-fechas-de-la-cafeteria" class="slide level2">
+<h2>Preparación de los pedidos</h2>
+<p><a href="./leccion-2.html#limpieza-de-texto">30–40 min · Limpieza de texto</a></p>
+<p><a href="./leccion-2.html#fechas-y-horas">40–50 min · Fechas y horas</a></p>
+<p>Normalicen los productos, interpreten la hora de cada pedido y obtengan el turno antes de resumir.</p>
+</section>
 <section id="armemos-la-tabla-de-pedidos" class="slide level2">
 <h2>Armemos la tabla de pedidos</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a><span class="fu">library</span>(dplyr)</span>
@@ -496,17 +514,15 @@
 </section>
 <section id="recreo-30-minutos" class="slide level2">
 <h2>Recreo · 30 minutos</h2>
-<p>Cuando volvamos del recreo, abran el código de la <a href="./laboratorio-tidyverse.html#cafetería-del-campus">cafetería del campus</a>.</p>
+<p>Después del recreo, abran la <a href="./leccion-2.html#practica-resumir-y-reorganizar">práctica de reorganización de tablas</a>.</p>
 </section>
-<section id="en-parejas-filtro-por-pedido-o-por-turno" class="slide level2">
-<h2>En parejas: ¿filtro por pedido o por turno?</h2>
-<p><strong>25 minutos.</strong> Trabajen con <code>pedidos_limpios</code> y <code>turnos</code> del caso de cafetería.</p>
-<ol type="1">
-<li>Filtren café antes de las 9 a. m.</li>
-<li>Seleccionen café o repostería con al menos dos unidades.</li>
-<li>Apliquen el umbral de ₡6 000 a pedidos individuales y después a los totales por turno.</li>
-</ol>
-<p><strong>Compartan</strong> qué representa una fila en los dos resultados del último paso.</p>
+<section id="reorganizacion-de-tablas" class="slide level2">
+<h2>Reorganización de tablas</h2>
+<p><strong>25 minutos (80–105).</strong> Conserven el significado de cada observación al cambiar de formato.</p>
+<ul><li><code>pivot_wider()</code> y <code>spread()</code> llevan categorías a encabezados.</li>
+<li><code>pivot_longer()</code> y <code>gather()</code> reúnen encabezados en filas.</li>
+<li><code>separate()</code> y <code>unite()</code> dividen y reúnen partes de un valor.</li></ul>
+<p><a href="./leccion-2.html#practica-resumir-y-reorganizar">Fichas y código en la lección</a>.</p>
 </section>
 <section id="en-parejas-cuánto-hay-que-esperar-en-el-festival" class="slide level2">
 <h2>En parejas: ¿cuánto hay que esperar en el festival?</h2>
@@ -530,8 +546,19 @@
 </ol>
 <p>Entreguen la tabla con los conteos y las proporciones. En una oración, expliquen qué cambió al incluir las esperas de 15 minutos.</p>
 </section>
+<section id="en-parejas-filtro-por-pedido-o-por-turno" class="slide level2">
+<h2>En parejas: ¿filtro por pedido o por turno?</h2>
+<p><strong>10 minutos (130–140).</strong> Trabajen con <code>pedidos_limpios</code> y <code>turnos</code> del caso de cafetería.</p>
+<ol type="1">
+<li>Filtren café antes de las 9 a. m.</li>
+<li>Seleccionen café o repostería con al menos dos unidades.</li>
+<li>Apliquen el umbral de ₡6 000 a pedidos individuales y después a los totales por turno.</li>
+</ol>
+<p><strong>Compartan</strong> qué representa una fila en los dos resultados del último paso.</p>
+</section>
 <section id="para-cerrar" class="slide level2">
 <h2>Para cerrar</h2>
+<p><strong>10 minutos (140–150).</strong></p>
 <p>¿Dónde colocarían un filtro para conservar aerolíneas con al menos 100 vuelos con dato?</p>
 <p>Expliquen la diferencia entre <code>n()</code> y <code>mean(dep_delay)</code> en una fila de esa tabla.</p>
 </section>
