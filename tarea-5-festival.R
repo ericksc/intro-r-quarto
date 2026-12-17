@@ -1,9 +1,4 @@
 # Clase 5 · Trabajo grupal II · Festival
-# Abra este archivo en RStudio. Consulte los enunciados en la lección 2.
-# R 4.1 o posterior.
-# Los datos están en esta plantilla. No se necesita ningún archivo adicional.
-# Si faltan paquetes, instálelos una sola vez:
-# install.packages(c("dplyr", "lubridate", "stringr", "tidyr", "collapse"))
 
 library(dplyr)
 library(lubridate)
@@ -22,8 +17,8 @@ festival <- tribble(
   "2026-11-07 11:15", " Norte",     NA_real_
 )
 
-# Ejercicio 1. Preparar las llegadas.
+# Ejercicio 1
 
-# Ejercicio 2. Resumir y comparar.
+# Ejercicio 2
 
-# Ejercicio 3. Reorganizar y comunicar.
+# Ejercicio 3

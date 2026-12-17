@@ -1,9 +1,4 @@
 # Clase 5 · Trabajo grupal II · Cafetería
-# Abra este archivo en RStudio. Consulte los enunciados en la lección 2.
-# R 4.1 o posterior.
-# Los datos están en esta plantilla. No se necesita ningún archivo adicional.
-# Si faltan paquetes, instálelos una sola vez:
-# install.packages(c("dplyr", "lubridate", "stringr", "tidyr", "collapse"))
 
 library(dplyr)
 library(lubridate)
@@ -23,8 +18,8 @@ pedidos <- tribble(
   "2026-11-03 16:00", " repostería ",         1,        1500
 )
 
-# Ejercicio 1. Preparar los pedidos.
+# Ejercicio 1
 
-# Ejercicio 2. Resumir y comparar.
+# Ejercicio 2
 
-# Ejercicio 3. Reorganizar y comunicar.
+# Ejercicio 3
