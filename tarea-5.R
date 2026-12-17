@@ -1,11 +1,15 @@
-# Clase 5 · Trabajo grupal II
-# Cafetería en días hábiles y fin de semana
-# Abra el archivo en RStudio y corra primero el bloque de datos.
-# Complete las líneas de ejemplo y quíteles el #, o escriba su código debajo.
+# Clase 5 · Trabajo grupal II · Cafetería
+# Abra este archivo en RStudio. Complete los ejercicios debajo de los datos.
+# R 4.1 o posterior para usar |>.
+# Los datos están en esta plantilla. No se necesita ningún archivo adicional.
+# Si faltan paquetes, instálelos una sola vez:
+# install.packages(c("dplyr", "lubridate", "stringr", "tidyr", "collapse"))
 
 library(dplyr)
 library(lubridate)
 library(stringr)
+library(tidyr)
+# Para el promedio de control, use collapse::collap() y collapse::fmean().
 
 # Datos iniciales
 pedidos <- tribble(
@@ -20,18 +24,27 @@ pedidos <- tribble(
   "2026-11-03 16:00", " repostería ",         1,        1500
 )
 
-# Paso 1. Cree tres pedidos del viernes 6 y tres del sábado 7 de noviembre de 2026.
-# Use las columnas de pedidos y al menos dos variantes de un nombre.
+# Ejercicio 1. Preparar los pedidos.
+# Inventen tres pedidos del 6 y tres del 7 de noviembre. Incluyan variantes
+# de producto, un pedido de CRC 6000 y otro pedido del sábado con precio NA.
+# Junten los nuevos pedidos con pedidos mediante bind_rows().
+# Limpien producto, conviertan fecha_hora y deriven hora, turno y tipo de día.
+# Cuenten café o repostería de la mañana con al menos dos unidades.
+# Cuenten filas sin ingreso. Mantengan la base completa para el resumen.
 # nuevos <- tribble(...)
+# limpios <- bind_rows(pedidos, nuevos) |> mutate(...)
 
-# Paso 2. Elija si usa los seis nuevos pedidos o todos. Limpie nombres y convierta fecha_hora.
-# base <- nuevos           # O bind_rows(pedidos, nuevos)
-# limpios <- base |> mutate(...)
+# Ejercicio 2. Resumir y comparar.
+# Por tipo de día, calculen pedidos, unidades, pedidos con ingreso válido,
+# total, promedio, mediana y proporciones de ingreso > 6000 y >= 6000.
+# Para las proporciones usen los pedidos con ingreso válido como denominador.
+# Comprueben los promedios con collapse::collap() y collapse::fmean().
+# Ordenen por total y promedio. Comparen el filtro de CRC 6000 en pedidos
+# individuales con el mismo filtro aplicado al ingreso total de cada grupo.
+# resumen <- limpios |> group_by(...) |> summarise(...)
 
-# Paso 3. Clasifique con wday() y calcule ingresos por pedido. Resuma por tipo de día.
-# resumen <- limpios |> mutate(...) |> group_by(...) |> summarise(...)
-
-# Paso 4. Compare los órdenes por ingreso total y promedio, considerando los tamaños.
-# print(resumen)
-# Interpretación: ...
-
+# Ejercicio 3. Reorganizar y comunicar.
+# Seleccionen tipo de día y las dos proporciones. Pasen a largo y vuelvan a
+# ancho con pivot_longer() y pivot_wider(). Comprueben con gather() y spread().
+# Formen etiquetas con paste() usando sep y reúnanlas con collapse.
+# Expliquen el efecto de incluir CRC 6000 y de comparar grupos de distinto tamaño.
