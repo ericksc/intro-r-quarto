@@ -253,7 +253,7 @@
 </table>
 </section>
 <section id="qué-registra-una-fila-de-vuelos" class="slide level2">
-<h2>¿Qué registra una fila de vuelos?</h2>
+<h2>Una fila por vuelo</h2>
 <div class="columns">
 <div class="column" style="width:56%;">
 <p><img data-src="imagenes/vuelo-terminal.png" style="width:100.0%" alt="Escena ilustrada de un avión de pasajeros frente a una terminal de aeropuerto."></p>
@@ -269,7 +269,7 @@
 <p>La tabla <code>nycflights13::flights</code> reúne salidas desde Nueva York en 2013. <strong>¿Cómo registrarían un vuelo que salió 5 minutos antes?</strong></p>
 </section>
 <section id="con-cuál-aerolínea-viajarían" class="slide level2">
-<h2>¿Con cuál aerolínea viajarían?</h2>
+<h2>Atraso total y promedio</h2>
 <p>Una aerolínea acumula <strong>60 minutos en 2 vuelos</strong>. Otra acumula <strong>100 minutos en 10 vuelos</strong>.</p>
 <ol type="1">
 <li>Calculen los dos promedios.</li>
@@ -291,7 +291,7 @@
       }</style></aside>
 </section>
 <section id="quedémonos-con-los-vuelos-que-tienen-dato" class="slide level2">
-<h2>Quedémonos con los vuelos que tienen dato</h2>
+<h2>Excluir atrasos sin dato</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb1-2"><a></a></span>
 <span id="cb1-3"><a></a>vuelos <span class="ot">&lt;-</span> nycflights13<span class="sc">::</span>flights</span>
@@ -303,7 +303,7 @@
 <p>¿Cuáles filas se excluyen y por qué?</p>
 </section>
 <section id="cuántos-vuelos-quedan-después-del-filtro" class="slide level2">
-<h2>¿Cuántos vuelos quedan después del filtro?</h2>
+<h2>Conteo después del filtro</h2>
 <p><code>select()</code> deja a la vista estas tres columnas. Cada fila sigue siendo un vuelo.</p>
 <table class="caption-top">
 <thead>
@@ -334,7 +334,7 @@
 <p><code>filter(!is.na(dep_delay))</code> conserva <strong>328 521 de 336 776 vuelos</strong>. Los <strong>8 255</strong> registros sin retraso informado quedan fuera del promedio.</p>
 </section>
 <section id="saquemos-el-promedio-por-aerolínea" class="slide level2">
-<h2>Saquemos el promedio por aerolínea</h2>
+<h2>Atraso promedio por aerolínea</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a>tabla_retrasos <span class="ot">&lt;-</span> vuelos_con_dato <span class="sc">|&gt;</span></span>
 <span id="cb2-2"><a></a>  <span class="fu">group_by</span>(carrier) <span class="sc">|&gt;</span> <span class="co"># Mismas filas, agrupadas por aerolínea</span></span>
 <span id="cb2-3"><a></a>  <span class="fu">summarise</span>(</span>
@@ -348,7 +348,7 @@
 <p>¿Qué vuelos cuenta <code>n()</code>? ¿En qué unidad está el promedio?</p>
 </section>
 <section id="de-miles-de-vuelos-a-16-aerolíneas" class="slide level2">
-<h2>De miles de vuelos a 16 aerolíneas</h2>
+<h2>Resumen de 16 aerolíneas</h2>
 <p><code>group_by(carrier)</code> organiza las mismas <strong>328 521 filas</strong> en 16 grupos. <code>summarise()</code> las reduce a <strong>16 filas</strong>, una por aerolínea. <code>arrange()</code> cambia el orden.</p>
 <table class="caption-top">
 <thead>
@@ -379,18 +379,18 @@
 <p>F9 ocupa el primer puesto. ¿Cuántos vuelos respaldan esa media?</p>
 </section>
 <section id="en-parejas-comparemos-dos-aerolíneas" class="slide level2">
-<h2>En parejas: comparemos dos aerolíneas</h2>
+<h2>Comparar dos aerolíneas</h2>
 <p>Usen las dos primeras filas del resumen. Lean el atraso promedio y cuántos vuelos se usaron en cada caso. ¿Qué se perdería si quitáramos el conteo de la tabla?</p>
 </section>
 <section id="texto-y-fechas-de-la-cafeteria" class="slide level2">
-<h2>Preparación de los pedidos</h2>
+<h2>Texto y fechas en pedidos</h2>
 <p><a href="./leccion-2.html#limpieza-de-texto">30–40 min · Limpieza de texto</a></p>
 <p><a href="./leccion-2.html#fechas-y-horas">40–50 min · Fechas y horas</a></p>
 <p>Normalicen los productos, interpreten la hora de cada pedido y obtengan el turno antes de resumir.</p>
 <p><a href="./leccion-2.html#separar-pedidos-con-expresiones-regulares">Ejemplo de recibos</a> · Separen una línea de texto con expresiones regulares y aparten los registros que requieren revisión.</p>
 </section>
 <section id="armemos-la-tabla-de-pedidos" class="slide level2">
-<h2>Armemos la tabla de pedidos</h2>
+<h2>Datos de la cafetería</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb3-2"><a></a><span class="fu">library</span>(lubridate)</span>
 <span id="cb3-3"><a></a><span class="fu">library</span>(stringr)</span>
@@ -410,7 +410,7 @@
 <p>¿Qué diferencias observan entre los nombres que describen el mismo producto?</p>
 </section>
 <section id="a-qué-turno-corresponde-cada-pedido" class="slide level2">
-<h2>¿A qué turno corresponde cada pedido?</h2>
+<h2>Asignar turnos a los pedidos</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a>pedidos_limpios <span class="ot">&lt;-</span> pedidos <span class="sc">|&gt;</span></span>
 <span id="cb4-2"><a></a>  <span class="fu">mutate</span>(</span>
 <span id="cb4-3"><a></a>    <span class="at">producto =</span> <span class="fu">str_to_lower</span>(<span class="fu">str_squish</span>(producto), <span class="at">locale =</span> <span class="st">"es"</span>),</span>
@@ -426,7 +426,7 @@
 <p>¿En qué turno cae un pedido a las 12:00?</p>
 </section>
 <section id="veamos-cómo-queda-un-pedido" class="slide level2">
-<h2>Veamos cómo queda un pedido</h2>
+<h2>Un pedido antes y después de limpiar</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -461,7 +461,7 @@
 <p><code>mutate()</code> conserva los <strong>8 pedidos</strong>. El siguiente resumen los reduce a <strong>3 filas</strong>, una por turno.</p>
 </section>
 <section id="contemos-los-pedidos-y-sumemos-los-ingresos" class="slide level2">
-<h2>Contemos los pedidos y sumemos los ingresos</h2>
+<h2>Pedidos e ingresos por turno</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a>turnos <span class="ot">&lt;-</span> pedidos_limpios <span class="sc">|&gt;</span></span>
 <span id="cb5-2"><a></a>  <span class="fu">group_by</span>(turno) <span class="sc">|&gt;</span> <span class="co"># El resumen tendrá una fila por turno.</span></span>
 <span id="cb5-3"><a></a>  <span class="fu">summarise</span>(</span>
@@ -476,7 +476,7 @@
 <p>¿Por qué contamos filas para pedidos y sumamos para unidades?</p>
 </section>
 <section id="qué-turnos-requieren-más-personal" class="slide level2">
-<h2>¿Qué turnos requieren más personal?</h2>
+<h2>Personal por turno</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -510,7 +510,7 @@
 <p>¿Qué dato pedirían para decidir cuántas personas hacen falta?</p>
 </section>
 <section id="en-parejas-probemos-un-pedido-nuevo" class="slide level2">
-<h2>En parejas: probemos un pedido nuevo</h2>
+<h2>Turno e ingreso de un pedido</h2>
 <p>Imaginen un pedido de dos almuerzos a las 12:30. Digan en qué turno entraría y cómo calcularían su ingreso. Revisen su respuesta con <code>pedidos_limpios</code> y el precio del almuerzo.</p>
 </section>
 <section id="recreo-30-minutos" class="slide level2">
@@ -526,7 +526,7 @@
 <p><a href="./leccion-2.html#practica-resumir-y-reorganizar">Fichas y código en la lección</a>.</p>
 </section>
 <section id="en-parejas-cuánto-hay-que-esperar-en-el-festival" class="slide level2">
-<h2>En parejas: ¿cuánto hay que esperar en el festival?</h2>
+<h2>Conteos y proporciones de espera</h2>
 <p><strong>15 minutos (105–120).</strong> Ejecuten la tabla de <a href="./laboratorio-tidyverse.html#filas-en-un-festival">filas en un festival</a>.</p>
 <ul>
 <li>Cuenten todas las llegadas por hora.</li>
@@ -536,7 +536,7 @@
 <p><strong>Compartan</strong> el conteo y el denominador de cada hora.</p>
 </section>
 <section id="clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos" class="slide level2">
-<h2>Clase 5 · Práctica de 10 minutos. ¿Qué cambia al incluir exactamente 15 minutos?</h2>
+<h2>Umbral de 15 minutos</h2>
 <p><strong>En parejas, del minuto 120 al 130.</strong> Usen la tabla <code>festival</code> con los tiempos de espera.</p>
 <p><a href="practica-breve-5.R" download="practica-breve-5.R">Descargar en R la práctica de la clase 5</a>.</p>
 <ol type="1">
@@ -548,7 +548,7 @@
 <p>Entreguen la tabla con los conteos y las proporciones. En una oración, expliquen qué cambió al incluir las esperas de 15 minutos.</p>
 </section>
 <section id="en-parejas-filtro-por-pedido-o-por-turno" class="slide level2">
-<h2>En parejas: ¿filtro por pedido o por turno?</h2>
+<h2>Filtros por pedido y por turno</h2>
 <p><strong>10 minutos (130–140).</strong> Trabajen con <code>pedidos_limpios</code> y <code>turnos</code> del caso de cafetería.</p>
 <ol type="1">
 <li>Filtren café antes de las 9 a. m.</li>
@@ -558,7 +558,7 @@
 <p><strong>Compartan</strong> qué representa una fila en los dos resultados del último paso.</p>
 </section>
 <section id="para-cerrar" class="slide level2">
-<h2>Para cerrar</h2>
+<h2>Conteos y promedios por aerolínea</h2>
 <p><strong>10 minutos (140–150).</strong></p>
 <p>¿Dónde colocarían un filtro para conservar aerolíneas con al menos 100 vuelos con dato?</p>
 <p>Expliquen la diferencia entre <code>n()</code> y <code>mean(dep_delay)</code> en una fila de esa tabla.</p>
@@ -573,7 +573,7 @@
 <p><a href="./laboratorio-tidyverse.html#cafetería-días-hábiles-y-fin-de-semana">Instrucciones y criterios de evaluación</a> · <a href="./laboratorio-tidyverse.html#festival-frecuencia-y-demora-típica">Tarea alternativa sobre el festival</a></p>
 </section>
 <section id="materiales-de-la-clase" class="slide level2">
-<h2>Materiales de la clase</h2>
+<h2>Lección y laboratorio</h2>
 <p><a href="./leccion-2.html">Horario, ejercicios y tarea</a> · <a href="./laboratorio-tidyverse.html">Laboratorio tidyverse</a></p>
 
 
