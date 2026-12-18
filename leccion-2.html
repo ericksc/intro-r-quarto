@@ -435,7 +435,7 @@ lubridate::wday(pedido, week_start = 1)  # 6, sábado</code></pre></div><button 
 <h2 class="anchored" data-anchor-id="practica-resumir-y-reorganizar">Reorganización de tablas</h2>
 <p><strong>Del minuto 80 al 105.</strong> Partan del resumen de atrasos por aerolínea y aeropuerto. Pónganlo en formato ancho para comparar aeropuertos y vuelvan a formato largo para filtrar o agrupar.</p>
 <p>Una fila puede representar un vuelo, el promedio de una aerolínea o el promedio de una aerolínea en un aeropuerto. Antes de elegir una función, decidan qué representará una fila de la tabla final.</p>
-<p>Usen estos seis vuelos ficticios para poder comprobar los resultados a mano. Corran los bloques en orden. Si les falta algún paquete, instálenlo una sola vez con <code>install.packages(c("dplyr", "tidyr", "collapse"))</code>.</p>
+<p>Partimos de los mismos seis vuelos ficticios en toda la sección. Primero los resumimos en cuatro combinaciones de aerolínea y aeropuerto. Después reorganizamos esos mismos promedios y usamos sus identificadores para separar y unir códigos. Corran los bloques en orden. Si les falta algún paquete, instálenlo una sola vez con <code>install.packages(c(&quot;dplyr&quot;, &quot;tidyr&quot;, &quot;collapse&quot;, &quot;stringr&quot;))</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb-vuelos-1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb-vuelos-1-1"><a href="#cb-vuelos-1-1" aria-hidden="true" tabindex="-1"></a>vuelos_ejemplo <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb-vuelos-1-2"><a href="#cb-vuelos-1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">carrier =</span> <span class="fu">c</span>(<span class="st">&quot;AA&quot;</span>, <span class="st">&quot;AA&quot;</span>, <span class="st">&quot;AA&quot;</span>, <span class="st">&quot;DL&quot;</span>, <span class="st">&quot;DL&quot;</span>, <span class="st">&quot;DL&quot;</span>),</span>
 <span id="cb-vuelos-1-3"><a href="#cb-vuelos-1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">origin =</span> <span class="fu">c</span>(<span class="st">&quot;JFK&quot;</span>, <span class="st">&quot;JFK&quot;</span>, <span class="st">&quot;LGA&quot;</span>, <span class="st">&quot;JFK&quot;</span>, <span class="st">&quot;LGA&quot;</span>, <span class="st">&quot;LGA&quot;</span>),</span>
@@ -446,35 +446,38 @@ lubridate::wday(pedido, week_start = 1)  # 6, sábado</code></pre></div><button 
 <h3 class="anchored" data-anchor-id="resumir-filas-con-collapse">Resúmenes por grupo</h3>
 <p>Agrupar por <code>carrier</code> y <code>origin</code> permite calcular un promedio para cada combinación de aerolínea y aeropuerto. Primero quitamos los atrasos ausentes para que el conteo corresponda a los vuelos que entran en el promedio. El valor −5 se conserva porque representa una salida adelantada.</p>
 <figure class="figure">
-<a href="imagenes/vuelos-r-resumir.png" aria-label="Abrir la ficha en tamaño completo: Resumir filas por grupo">
-<img src="imagenes/vuelos-r-resumir.png" class="img-fluid figure-img" width="1492" height="2738" loading="lazy" decoding="async" alt="Ficha de summarise() y collap() con datos, comandos y resultados." aria-describedby="leyenda-vuelos-r-resumir">
+<a href="imagenes/vuelos-r-resumir.png?v=86e95b5c28" aria-label="Abrir la ficha en tamaño completo: Resumir filas por grupo">
+<img src="imagenes/vuelos-r-resumir.png?v=86e95b5c28" class="img-fluid figure-img" width="1492" height="3310" loading="lazy" decoding="async" alt="Ficha de summarise() y collap() con los seis vuelos de la lección y los cuatro promedios." aria-describedby="leyenda-vuelos-r-resumir">
 </a>
-<figcaption id="leyenda-vuelos-r-resumir" class="figure-caption">Ambas funciones devuelven un promedio por aerolínea y aeropuerto. AA en JFK pasa de 10 y 20 minutos a 15. DL en LGA conserva un solo valor válido de 10 minutos.</figcaption>
+<figcaption id="leyenda-vuelos-r-resumir" class="figure-caption">Los seis vuelos del ejemplo dan cuatro promedios. El resultado de summarise() incluye el conteo, y collap() devuelve esos mismos promedios en dep_delay.</figcaption>
 </figure>
 <details>
 <summary>Ver código completo de la ficha</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">vuelos &lt;- data.frame(
-  carrier = c(&quot;AA&quot;, &quot;AA&quot;, &quot;DL&quot;, &quot;DL&quot;),
-  origin = c(&quot;JFK&quot;, &quot;JFK&quot;, &quot;LGA&quot;, &quot;LGA&quot;),
-  minutos = c(10, 20, NA, 10)
+<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">vuelos_ejemplo &lt;- data.frame(
+  carrier = rep(c(&quot;AA&quot;, &quot;DL&quot;), each = 3),
+  origin = c(&quot;JFK&quot;, &quot;JFK&quot;, &quot;LGA&quot;,
+             &quot;JFK&quot;, &quot;LGA&quot;, &quot;LGA&quot;),
+  dep_delay = c(10, 20, -5, 30, NA, 10)
 )
-validos &lt;- subset(vuelos, !is.na(minutos))
 
-# Con dplyr
-por_grupo &lt;- validos |&gt;
+vuelos_validos &lt;- vuelos_ejemplo |&gt;
+  dplyr::filter(!is.na(dep_delay))
+
+por_aeropuerto &lt;- vuelos_validos |&gt;
   dplyr::group_by(carrier, origin) |&gt;
   dplyr::summarise(
-    minutos = mean(minutos), .groups = &quot;drop&quot;
+    vuelos_con_dato = dplyr::n(),
+    atraso_promedio_min = mean(dep_delay),
+    .groups = &quot;drop&quot;
   )
-print(por_grupo)
+print(por_aeropuerto)
 
-# Con collapse
 print(collapse::collap(
-  validos, minutos ~ carrier + origin,
+  vuelos_validos, dep_delay ~ carrier + origin,
   FUN = collapse::fmean
 ))</code></pre></div><button type="button" title="Copiar al portapapeles" aria-label="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>subset() quita el NA. group_by() define los grupos antes de calcular mean(). En collap(), lo que va después de ~ define los grupos y FUN indica qué calcular.</p>
-<p>AA en JFK: (10 + 20) / 2 = 15 min. DL en LGA: 10 min.</p>
+<p>filter() excluye el atraso ausente. group_by() identifica las combinaciones. collap() comprueba los promedios mediante la fórmula y FUN indica cómo resumir.</p>
+<p>Seis vuelos iniciales, cinco con dato y cuatro combinaciones resumidas.</p>
 </details>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb-vuelos-2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb-vuelos-2-1"><a href="#cb-vuelos-2-1" aria-hidden="true" tabindex="-1"></a>vuelos_validos <span class="ot">&lt;-</span> vuelos_ejemplo <span class="sc">|&gt;</span></span>
 <span id="cb-vuelos-2-2"><a href="#cb-vuelos-2-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(dep_delay))</span>
@@ -500,32 +503,33 @@ print(collapse::collap(
 <h3 class="anchored" data-anchor-id="vuelos-de-largo-a-ancho">De formato largo a ancho</h3>
 <p>En <code>por_aeropuerto</code>, cada combinación de aerolínea y aeropuerto ocupa una fila. Para comparar JFK y LGA lado a lado, usamos <code>carrier</code> como identificador de fila, <code>origin</code> como fuente de los nombres de columnas y el promedio para llenar las celdas.</p>
 <figure class="figure">
-<a href="imagenes/vuelos-r-formato-ancho.png" aria-label="Abrir la ficha en tamaño completo: De filas a columnas">
-<img src="imagenes/vuelos-r-formato-ancho.png" class="img-fluid figure-img" width="1492" height="2628" loading="lazy" decoding="async" alt="Ficha de pivot_wider() y spread() con un ejemplo de formato largo a ancho." aria-describedby="leyenda-vuelos-r-formato-ancho">
+<a href="imagenes/vuelos-r-formato-ancho.png?v=95b5a823f3" aria-label="Abrir la ficha en tamaño completo: De filas a columnas">
+<img src="imagenes/vuelos-r-formato-ancho.png?v=95b5a823f3" class="img-fluid figure-img" width="1492" height="2684" loading="lazy" decoding="async" alt="Ficha de pivot_wider() y spread() con los cuatro promedios de la lección." aria-describedby="leyenda-vuelos-r-formato-ancho">
 </a>
-<figcaption id="leyenda-vuelos-r-formato-ancho" class="figure-caption">Las cuatro filas del formato largo se convierten en dos. JFK y LGA pasan de valores de origin a nombres de columnas. Cada promedio conserva su aerolínea y aeropuerto.</figcaption>
+<figcaption id="leyenda-vuelos-r-formato-ancho" class="figure-caption">JFK y LGA pasan de valores de origin a nombres de columnas. Los cuatro promedios del paso anterior quedan en dos filas.</figcaption>
 </figure>
 <details>
 <summary>Ver código completo de la ficha</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">largo &lt;- data.frame(
-  carrier = c(&quot;AA&quot;, &quot;AA&quot;, &quot;DL&quot;, &quot;DL&quot;),
-  origin = c(&quot;JFK&quot;, &quot;LGA&quot;, &quot;JFK&quot;, &quot;LGA&quot;),
-  minutos = c(15, -5, 30, 10)
+<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"># Cuatro promedios del paso anterior
+promedios &lt;- data.frame(
+  carrier = rep(c(&quot;AA&quot;, &quot;DL&quot;), each = 2),
+  origin = rep(c(&quot;JFK&quot;, &quot;LGA&quot;), 2),
+  atraso_promedio_min = c(15, -5, 30, 10)
 )
 
-# Para código nuevo
 ancho &lt;- tidyr::pivot_wider(
-  largo, id_cols = carrier,
-  names_from = origin, values_from = minutos
+  promedios, id_cols = carrier,
+  names_from = origin,
+  values_from = atraso_promedio_min
 )
 print(ancho)
 
-# Equivalente en código anterior
 print(tidyr::spread(
-  largo, key = origin, value = minutos
+  promedios, key = origin,
+  value = atraso_promedio_min
 ))</code></pre></div><button type="button" title="Copiar al portapapeles" aria-label="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>id_cols conserva una fila por carrier. names_from toma JFK y LGA de origin para nombrar las columnas. values_from coloca los minutos en las celdas. En spread(), key y value cumplen esos mismos papeles.</p>
-<p>Los promedios de AA, 15 y −5, quedan en la misma fila.</p>
+<p>id_cols conserva una fila por carrier. names_from toma los encabezados de origin. values_from coloca el promedio en cada celda. spread() usa key y value.</p>
+<p>Los cuatro valores se conservan en dos filas.</p>
 </details>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb-vuelos-4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb-vuelos-4-1"><a href="#cb-vuelos-4-1" aria-hidden="true" tabindex="-1"></a>promedios <span class="ot">&lt;-</span> por_aeropuerto <span class="sc">|&gt;</span></span>
 <span id="cb-vuelos-4-2"><a href="#cb-vuelos-4-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(carrier, origin, atraso_promedio_min)</span>
@@ -567,32 +571,32 @@ print(tidyr::spread(
 <h3 class="anchored" data-anchor-id="vuelos-de-ancho-a-largo">De formato ancho a largo</h3>
 <p><code>gather()</code> reúne las columnas <code>JFK</code> y <code>LGA</code>. Los nombres de las columnas van a <code>origin</code> y los números van a <code>atraso_promedio_min</code>. <code>carrier</code> sigue identificando la aerolínea.</p>
 <figure class="figure">
-<a href="imagenes/vuelos-r-formato-largo.png" aria-label="Abrir la ficha en tamaño completo: De columnas a filas">
-<img src="imagenes/vuelos-r-formato-largo.png" class="img-fluid figure-img" width="1492" height="2628" loading="lazy" decoding="async" alt="Ficha de pivot_longer() y gather() con un ejemplo de formato ancho a largo." aria-describedby="leyenda-vuelos-r-formato-largo">
+<a href="imagenes/vuelos-r-formato-largo.png?v=f4bff977e7" aria-label="Abrir la ficha en tamaño completo: De columnas a filas">
+<img src="imagenes/vuelos-r-formato-largo.png?v=f4bff977e7" class="img-fluid figure-img" width="1492" height="2628" loading="lazy" decoding="async" alt="Ficha de pivot_longer() y gather() que recupera los cuatro promedios de la misma tabla ancha." aria-describedby="leyenda-vuelos-r-formato-largo">
 </a>
-<figcaption id="leyenda-vuelos-r-formato-largo" class="figure-caption">JFK y LGA pasan de encabezados a valores de origin. Los minutos van en una sola columna. AA pasa a ocupar dos filas, una por aeropuerto.</figcaption>
+<figcaption id="leyenda-vuelos-r-formato-largo" class="figure-caption">JFK y LGA pasan de encabezados a valores de origin. Los promedios vuelven a ocupar una sola columna.</figcaption>
 </figure>
 <details>
 <summary>Ver código completo de la ficha</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">ancho &lt;- data.frame(
+<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"># Tabla ancha del paso anterior
+ancho &lt;- data.frame(
   carrier = c(&quot;AA&quot;, &quot;DL&quot;),
   JFK = c(15, 30),
   LGA = c(-5, 10)
 )
 
-# Para código nuevo
 largo &lt;- tidyr::pivot_longer(
   ancho, cols = c(JFK, LGA),
-  names_to = &quot;origin&quot;, values_to = &quot;minutos&quot;
+  names_to = &quot;origin&quot;,
+  values_to = &quot;atraso_promedio_min&quot;
 )
 print(largo)
 
-# Equivalente en código anterior
 print(tidyr::gather(
-  ancho, &quot;origin&quot;, &quot;minutos&quot;, JFK, LGA
+  ancho, &quot;origin&quot;, &quot;atraso_promedio_min&quot;, JFK, LGA
 ))</code></pre></div><button type="button" title="Copiar al portapapeles" aria-label="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>cols selecciona las columnas que bajan a filas. names_to guarda sus nombres en origin. values_to coloca sus valores en minutos. En gather(), los dos textos nombran esas columnas.</p>
-<p>Salida de pivot_longer(). gather() puede ordenar las filas de otro modo.</p>
+<p>cols elige las columnas que bajan a filas. names_to guarda los nombres en origin. values_to reúne sus valores en atraso_promedio_min.</p>
+<p>Se recuperan los cuatro promedios. gather() puede devolverlos en otro orden.</p>
 </details>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb-vuelos-6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb-vuelos-6-1"><a href="#cb-vuelos-6-1" aria-hidden="true" tabindex="-1"></a>largo_gather <span class="ot">&lt;-</span> ancho <span class="sc">|&gt;</span></span>
 <span id="cb-vuelos-6-2"><a href="#cb-vuelos-6-2" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">gather</span>(</span>
@@ -614,12 +618,20 @@ print(tidyr::gather(
 </section>
 <section id="separar-y-unir-columnas" class="level3">
 <h3 class="anchored" data-anchor-id="separar-y-unir-columnas">Separar y unir códigos de vuelo</h3>
-<p>Una exportación de vuelos usa <code>AA : JFK</code> en unas filas y <code>dl–lga</code> en otras. Normalicen las mayúsculas y usen el patrón <code>[:–-]</code> para reconocer los dos puntos, la raya o el guion. Al dejar un separador común, <code>separate_wider_delim()</code> puede dividir el código en <code>carrier</code> y <code>origin</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">rutas &lt;- data.frame(codigo_original = c(&quot; AA : JFK &quot;, &quot;dl–lga&quot;))
+<p>Partimos de las cuatro filas de <code>largo</code>. Simulamos dos formatos de código con los mismos identificadores, como <code>AA : JFK</code> y <code>dl–lga</code>. Los promedios viajan junto con el código. Normalicen las mayúsculas y usen el patrón <code>[:–-]</code> para reconocer los dos puntos, la raya o el guion. Al dejar un separador común, <code>separate_wider_delim()</code> puede dividir el código en <code>carrier</code> y <code>origin</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">rutas &lt;- largo |&gt;
+  dplyr::transmute(
+    codigo_original = dplyr::if_else(
+      origin == &quot;JFK&quot;,
+      paste(carrier, origin, sep = &quot; : &quot;),
+      stringr::str_to_lower(paste(carrier, origin, sep = &quot;–&quot;))
+    ),
+    atraso_promedio_min
+  )
 
 normalizadas &lt;- rutas |&gt;
   dplyr::mutate(
-    codigo = stringr::str_trim(stringr::str_to_upper(codigo_original)),
+    codigo = stringr::str_to_upper(codigo_original),
     codigo = stringr::str_replace(codigo, &quot;\\s*[:–-]\\s*&quot;, &quot;-&quot;)
   )
 
@@ -629,7 +641,7 @@ separadas &lt;- tidyr::separate_wider_delim(
 separadas
 
 tidyr::unite(separadas, codigo, carrier, origin, sep = &quot;-&quot;)</code></pre></div><button type="button" class="code-copy-button" aria-label="Copiar al portapapeles" title="Copiar al portapapeles"><i class="bi"></i></button></div>
-<p><code>unite()</code> vuelve a formar <code>AA-JFK</code> y <code>DL-LGA</code>. El código original permite comprobar qué se corrigió. En scripts anteriores, pueden encontrar estas mismas columnas separadas con <code>separate()</code>.</p>
+<p><code>unite()</code> reconstruye los códigos <code>AA-JFK</code>, <code>AA-LGA</code>, <code>DL-JFK</code> y <code>DL-LGA</code>. Comprueben que cada uno conserva su promedio original. En scripts anteriores, pueden encontrar estas mismas columnas separadas con <code>separate()</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">tidyr::separate(
   normalizadas, codigo, into = c(&quot;carrier&quot;, &quot;origin&quot;), sep = &quot;-&quot;
 )</code></pre></div><button type="button" class="code-copy-button" aria-label="Copiar al portapapeles" title="Copiar al portapapeles"><i class="bi"></i></button></div>
@@ -639,29 +651,31 @@ tidyr::unite(separadas, codigo, carrier, origin, sep = &quot;-&quot;)</code></pr
 <h3 class="anchored" data-anchor-id="unir-texto-con-collapse">Unir etiquetas con <code>paste()</code></h3>
 <p>En R base, <code>collapse</code> también es un argumento de <code>paste()</code>. <code>sep</code> une las columnas elemento por elemento y <code>collapse</code> junta todas las etiquetas en un solo texto.</p>
 <figure class="figure">
-<a href="imagenes/vuelos-r-unir-texto.png" aria-label="Abrir la ficha en tamaño completo: De varias etiquetas a un texto">
-<img src="imagenes/vuelos-r-unir-texto.png" class="img-fluid figure-img" width="1492" height="2040" loading="lazy" decoding="async" alt="Ficha de paste() con sep y collapse, de dos pares de valores a un solo texto." aria-describedby="leyenda-vuelos-r-unir-texto">
+<a href="imagenes/vuelos-r-unir-texto.png?v=8b7caadd9c" aria-label="Abrir la ficha en tamaño completo: De varias etiquetas a un texto">
+<img src="imagenes/vuelos-r-unir-texto.png?v=8b7caadd9c" class="img-fluid figure-img" width="1492" height="2296" loading="lazy" decoding="async" alt="Ficha de paste() que reúne las cuatro combinaciones de la tabla larga." aria-describedby="leyenda-vuelos-r-unir-texto">
 </a>
-<figcaption id="leyenda-vuelos-r-unir-texto" class="figure-caption">sep une AA con cada aeropuerto usando un guion. collapse separa las etiquetas con una coma y un espacio para obtener «AA-JFK, AA-LGA».</figcaption>
+<figcaption id="leyenda-vuelos-r-unir-texto" class="figure-caption">La salida reúne las cuatro etiquetas de la tabla larga en un texto: «AA-JFK, AA-LGA, DL-JFK, DL-LGA».</figcaption>
 </figure>
 <details>
 <summary>Ver código completo de la ficha</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">vuelos &lt;- data.frame(
-  carrier = c(&quot;AA&quot;, &quot;AA&quot;),
-  origin = c(&quot;JFK&quot;, &quot;LGA&quot;)
+<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"># Las cuatro combinaciones de la tabla larga
+largo &lt;- data.frame(
+  carrier = rep(c(&quot;AA&quot;, &quot;DL&quot;), each = 2),
+  origin = rep(c(&quot;JFK&quot;, &quot;LGA&quot;), 2),
+  atraso_promedio_min = c(15, -5, 30, 10)
 )
 
 etiquetas &lt;- paste(
-  vuelos$carrier, vuelos$origin, sep = &quot;-&quot;
+  largo$carrier, largo$origin, sep = &quot;-&quot;
 )
 print(etiquetas)
 
 texto &lt;- paste(etiquetas, collapse = &quot;, &quot;)
 print(texto)</code></pre></div><button type="button" title="Copiar al portapapeles" aria-label="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>sep pone un guion entre los valores de cada fila. collapse pone una coma y un espacio entre las etiquetas resultantes.</p>
-<p>Dos etiquetas se convierten en una sola cadena de texto.</p>
+<p>sep pone un guion entre los dos valores de cada fila. collapse separa las cuatro etiquetas con una coma y un espacio.</p>
+<p>Cuatro etiquetas forman una sola cadena de texto.</p>
 </details>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb-vuelos-8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb-vuelos-8-1"><a href="#cb-vuelos-8-1" aria-hidden="true" tabindex="-1"></a>etiquetas <span class="ot">&lt;-</span> <span class="fu">paste</span>(promedios<span class="sc">$</span>carrier, promedios<span class="sc">$</span>origin, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb-vuelos-8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb-vuelos-8-1"><a href="#cb-vuelos-8-1" aria-hidden="true" tabindex="-1"></a>etiquetas <span class="ot">&lt;-</span> <span class="fu">paste</span>(largo<span class="sc">$</span>carrier, largo<span class="sc">$</span>origin, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>)</span>
 <span id="cb-vuelos-8-2"><a href="#cb-vuelos-8-2" aria-hidden="true" tabindex="-1"></a>etiquetas</span>
 <span id="cb-vuelos-8-3"><a href="#cb-vuelos-8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(etiquetas, <span class="at">collapse =</span> <span class="st">&quot;, &quot;</span>)</span></code></pre></div><button type="button" title="Copiar al portapapeles" aria-label="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>La salida final es <code>"AA-JFK, AA-LGA, DL-JFK, DL-LGA"</code>. Esto sirve para escribir una lista de grupos en un reporte.</p>
@@ -672,8 +686,7 @@ print(texto)</code></pre></div><button type="button" title="Copiar al portapapel
 <li>Antes de correr el código, predigan cuántas filas quedarán al resumir por <code>origin</code> solamente. Calculen el conteo y el promedio de cada aeropuerto.</li>
 <li>En <code>vuelos_ejemplo</code>, cambien el último <code>10</code> por <code>NA</code>. Repitan el resumen con los datos válidos y luego el paso a formato ancho. Expliquen qué aparece en la celda de DL y LGA y por qué.</li>
 <li>Vuelvan a la tabla <code>ancho</code> original. Usen <code>pivot_longer()</code> para pasar solo <code>JFK</code> al formato largo. ¿Cuántas filas obtienen y qué pasa con la columna <code>LGA</code>?</li>
-<li>Agreguen <code>UA-EWR</code> a <code>codigo_original</code> en la tabla <code>rutas</code>. Comprueben que pueden separar y recuperar el código y que la tabla conserva el mismo número de filas.</li>
-<li><strong>Para practicar después de clase.</strong> Apliquen el flujo a <code>nycflights13::flights</code>. Filtren JFK y LGA, excluyan los atrasos ausentes y calculen el conteo y el promedio por aerolínea y aeropuerto. Hagan una tabla ancha de promedios y nombren una aerolínea que puedan comparar entre ambos aeropuertos. Incluyan los conteos al interpretar sus promedios.</li>
+<li>En <code>rutas</code>, cambien <code>AA : JFK</code> por <code>aa-jfk</code> y repitan la separación. Comprueben que la tabla conserva las cuatro filas y sus promedios.</li>
 </ol>
 <details>
 <summary>
@@ -683,7 +696,7 @@ Respuestas para comprobar los ejercicios 1 a 4
 <li>Dos filas. JFK tiene 3 vuelos y un promedio de 20 minutos. LGA tiene 2 vuelos y un promedio de 2,5 minutos.</li>
 <li>DL–LGA queda como <code>NA</code> porque todos los atrasos de esa combinación están ausentes. Tras el filtro quedan tres combinaciones con datos.</li>
 <li>Dos filas, una por aerolínea. Solo JFK se recoge en <code>origin</code> y <code>LGA</code> permanece como columna.</li>
-<li>Las tres filas permanecen. El nuevo código se divide en <code>UA</code> y <code>EWR</code> y se recupera al unir ambas columnas.</li>
+<li>El código sigue correspondiendo a <code>AA</code> y <code>JFK</code>, con 15 minutos de promedio. Quedan las mismas cuatro filas.</li>
 </ol>
 </details>
 <p>Para estudiar las funciones con más ejemplos, consulten la documentación de <a href="https://tidyr.tidyverse.org/articles/pivot.html">tidyr</a>, <a href="https://cran.r-project.org/web/packages/collapse/refman/collapse.html#collap">collapse</a> y <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/paste.html"><code>paste()</code> en R base</a>.</p>
@@ -743,6 +756,7 @@ Respuestas para comprobar los ejercicios 1 a 4
 <li>Conserven las aerolíneas con al menos 100 vuelos con dato y muestren las cinco con mayor promedio. Decidan dónde va cada filtro y expliquen por qué.</li>
 <li>Comparen la primera fila con la del ejemplo de todos los aeropuertos. Reporten código de aerolínea, promedio en minutos y número de vuelos.</li>
 </ol>
+<p><strong>Comparación adicional con LGA.</strong> Apliquen el flujo a <code>nycflights13::flights</code>. Filtren JFK y LGA, excluyan los atrasos ausentes y calculen el conteo y el promedio por aerolínea y aeropuerto. Hagan una tabla ancha de promedios y nombren una aerolínea que puedan comparar entre ambos aeropuertos. Incluyan los conteos al interpretar sus promedios.</p>
 </section>
 
 <section id="clase-5-tarea-opcional-sobre-los-atrasos-de-vuelos" class="level2">
