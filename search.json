@@ -186,7 +186,7 @@
     "href": "diapositivas-2.html#en-parejas-comparemos-dos-aerolíneas",
     "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Comparar dos aerolíneas",
-    "text": "Comparar dos aerolíneas Usen las dos primeras filas del resumen. Lean el atraso promedio y cuántos vuelos se usaron en cada caso. ¿Qué se perdería si quitáramos el conteo de la tabla?"
+    "text": "Comparar dos aerolíneas En parejas. Usen las dos primeras filas del resumen. Lean el atraso promedio y cuántos vuelos se usaron en cada caso. ¿Qué se perdería si quitáramos el conteo de la tabla?"
   },
   {
     "objectID": "diapositivas-2.html#texto-y-fechas-de-la-cafeteria",
@@ -235,7 +235,7 @@
     "href": "diapositivas-2.html#en-parejas-probemos-un-pedido-nuevo",
     "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Turno e ingreso de un pedido",
-    "text": "Turno e ingreso de un pedido Imaginen un pedido de dos almuerzos a las 12:30. Digan en qué turno entraría y cómo calcularían su ingreso. Revisen su respuesta con pedidos_limpios y el precio del almuerzo."
+    "text": "Turno e ingreso de un pedido En parejas. Imaginen un pedido de dos almuerzos a las 12:30. Digan en qué turno entraría y cómo calcularían su ingreso. Revisen su respuesta con pedidos_limpios y el precio del almuerzo."
   },
   {
     "objectID": "diapositivas-2.html#recreo-30-minutos",
@@ -256,7 +256,7 @@
     "href": "diapositivas-2.html#en-parejas-cuánto-hay-que-esperar-en-el-festival",
     "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Conteos y proporciones de espera",
-    "text": "Conteos y proporciones de espera 15 minutos (105–120). Ejecuten la tabla de filas en un festival. Cuenten todas las llegadas por hora. Calculen la proporción que esperó más de 15 minutos. Comparen la hora que tiene más esperas largas con la de mayor proporción. Compartan el conteo y el denominador de cada hora."
+    "text": "Conteos y proporciones de espera En parejas. 15 minutos (105–120). Ejecuten la tabla de filas en un festival. Cuenten todas las llegadas por hora. Calculen la proporción que esperó más de 15 minutos. Comparen la hora que tiene más esperas largas con la de mayor proporción. Compartan el conteo y el denominador de cada hora."
   },
   {
     "objectID": "diapositivas-2.html#clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos",
@@ -270,7 +270,7 @@
     "href": "diapositivas-2.html#en-parejas-filtro-por-pedido-o-por-turno",
     "title": "Clase 5. Preparación y análisis de datos en R",
     "section": "Filtros por pedido y por turno",
-    "text": "Filtros por pedido y por turno 10 minutos (130–140). Trabajen con pedidos_limpios y turnos del caso de cafetería. Filtren café antes de las 9 a. m. Seleccionen café o repostería con al menos dos unidades. Apliquen el umbral de ₡6 000 a pedidos individuales y después a los totales por turno. Compartan qué representa una fila en los dos resultados del último paso."
+    "text": "Filtros por pedido y por turno En parejas. 10 minutos (130–140). Trabajen con pedidos_limpios y turnos del caso de cafetería. Filtren café antes de las 9 a. m. Seleccionen café o repostería con al menos dos unidades. Apliquen el umbral de ₡6 000 a pedidos individuales y después a los totales por turno. Compartan qué representa una fila en los dos resultados del último paso."
   },
   {
     "objectID": "diapositivas-2.html#para-cerrar",
