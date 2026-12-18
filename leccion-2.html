@@ -325,7 +325,90 @@ producto &lt;- stringr::str_to_lower(
 stringr::str_detect(producto, &quot;^café&quot;)  # TRUE TRUE FALSE
 stringr::str_replace(producto, &quot;^café$&quot;, &quot;café negro&quot;)</code></pre></div><button type="button" class="code-copy-button" aria-label="Copiar al portapapeles" title="Copiar al portapapeles"><i class="bi"></i></button></div>
 <p><code>str_pad()</code> completa un ancho mínimo y conserva los códigos como texto. En la búsqueda, <code>^café</code> identifica los nombres que empiezan por «café». Para reemplazar solo «café» exacto, <code>^café$</code> exige también el final del texto.</p>
-<p><strong>En clase.</strong> En la cafetería, encuentren dos formas de escribir un mismo producto antes y después de normalizarlo. <a href="./laboratorio-tidyverse.html#cafetería-del-campus">Ejemplo de la cafetería</a>.</p>
+<p><strong>En clase.</strong> En la cafetería, encuentren dos formas de escribir un mismo producto antes y después de normalizarlo. <a href="./laboratorio-tidyverse.html#cafetería-del-campus">Ejemplo de la cafetería</a>. Para pasar de texto sin estructura a una tabla, prueben el <a href="#separar-pedidos-con-expresiones-regulares">ejemplo de los recibos</a>.</p>
+<section id="separar-pedidos-con-expresiones-regulares" class="level3">
+<h3 class="anchored" data-anchor-id="separar-pedidos-con-expresiones-regulares">De un recibo de texto a una tabla de pedidos</h3>
+<p>En la cafetería, algunos pedidos se registraron como una línea de texto. La línea contiene el código de pedido, el producto, la cantidad y el precio unitario. Los separadores, los espacios y la escritura de los precios varían entre filas.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">recibos &lt;- data.frame(
+  detalle = c(
+    &quot;PED-007 | Café  frío / 2 uds x ₡1.250&quot;,
+    &quot;ped-042; REPOSTERÍA / 1 ud × ₡1 500&quot;,
+    &quot;PED-108|café negro / 3 uds x ₡950&quot;,
+    &quot;PED-205 | Té / dos uds x ₡1.000&quot;,
+    NA_character_
+  )
+)
+
+recibos$detalle</code></pre></div><button type="button" class="code-copy-button" aria-label="Copiar al portapapeles" title="Copiar al portapapeles"><i class="bi"></i></button></div>
+<h4>Validar el formato y apartar los registros dudosos</h4>
+<p>Una expresión regular describe la estructura que esperamos. Los elementos con nombre en <code>campos</code> se convertirán en columnas. Los elementos sin nombre describen separadores y texto fijo, como <code>/</code>, <code>ud</code> o <code>₡</code>.</p>
+<ul>
+<li><code>^</code> y <code>$</code> exigen que coincida la línea completa.</li>
+<li><code>\s*</code> acepta espacios opcionales y <code>[|;]</code> admite un separador <code>|</code> o <code>;</code>.</li>
+<li><code>[0-9]&#123;3&#125;</code> exige tres dígitos y conserva ceros iniciales en el código. <code>(?i:PED)</code> acepta el prefijo en mayúsculas o minúsculas. <code>uds?</code> acepta <code>ud</code> y <code>uds</code>.</li>
+<li>El precio se interpreta en colones enteros. Aceptamos dígitos sin separador o grupos de tres dígitos separados por punto o espacio. En el código de R, <code>"\\s*"</code> lleva dos barras invertidas para que el motor de expresiones regulares reciba una.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">campos &lt;- c(
+  &quot;^&quot;,
+  pedido = &quot;(?i:PED)-[0-9]{3}&quot;,
+  &quot;\\s*[|;]\\s*&quot;,
+  producto = &quot;[^/[:space:]][^/]*?&quot;,
+  &quot;\\s*/\\s*&quot;,
+  unidades = &quot;[0-9]+&quot;,
+  &quot;\\s+uds?\\s*[x×]\\s*₡\\s*&quot;,
+  precio = &quot;(?:[0-9]{1,3}(?:[. ][0-9]{3})+|[0-9]+)&quot;,
+  &quot;$&quot;
+)
+
+patron &lt;- paste0(campos, collapse = &quot;&quot;)
+
+revisados &lt;- recibos |&gt;
+  dplyr::mutate(
+    texto = stringr::str_squish(detalle),
+    estado = dplyr::case_when(
+      is.na(detalle) ~ &quot;sin dato&quot;,
+      stringr::str_detect(texto, patron) ~ &quot;válido&quot;,
+      TRUE ~ &quot;revisar&quot;
+    )
+  )
+
+revisados |&gt;
+  dplyr::filter(estado != &quot;válido&quot;) |&gt;
+  dplyr::select(detalle, estado)</code></pre></div><button type="button" class="code-copy-button" aria-label="Copiar al portapapeles" title="Copiar al portapapeles"><i class="bi"></i></button></div>
+<p>El pedido <code>PED-205</code> queda para revisión porque la cantidad está escrita como «dos». El registro con <code>NA</code> queda marcado como «sin dato». Ambas filas se conservan en <code>revisados</code>.</p>
+<h4>Separar las columnas y calcular el ingreso</h4>
+<p>Apliquen <code>separate_wider_regex()</code> de <code>tidyr</code> 1.3.0 o posterior a las filas que pasaron la validación. Al precio capturado se le quitan el punto y el espacio de miles antes de convertirlo a número. La columna <code>detalle</code> conserva la línea original para poder comparar el resultado con el recibo.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">pedidos_limpios &lt;- revisados |&gt;
+  dplyr::filter(estado == &quot;válido&quot;) |&gt;
+  tidyr::separate_wider_regex(
+    texto, patterns = campos
+  ) |&gt;
+  dplyr::mutate(
+    pedido = stringr::str_to_upper(pedido),
+    producto = stringr::str_to_lower(
+      stringr::str_squish(producto), locale = &quot;es&quot;
+    ),
+    unidades = as.integer(unidades),
+    precio_crc = as.numeric(stringr::str_remove_all(precio, &quot;[. ]&quot;)),
+    ingreso_crc = unidades * precio_crc
+  ) |&gt;
+  dplyr::select(detalle, pedido, producto, unidades, precio_crc, ingreso_crc)
+
+dplyr::select(pedidos_limpios, -detalle)</code></pre></div><button type="button" class="code-copy-button" aria-label="Copiar al portapapeles" title="Copiar al portapapeles"><i class="bi"></i></button></div>
+<div class="table-responsive" role="region" aria-label="Resultados de los pedidos" tabindex="0">
+<table class="table">
+<caption>Pedidos válidos y sus importes en colones</caption>
+<thead><tr><th scope="col">Pedido</th><th scope="col">Producto</th><th scope="col">Unidades</th><th scope="col">Precio unitario</th><th scope="col">Ingreso</th></tr></thead>
+<tbody>
+<tr><th scope="row">PED-007</th><td>café frío</td><td>2</td><td>₡1&nbsp;250</td><td>₡2&nbsp;500</td></tr>
+<tr><th scope="row">PED-042</th><td>repostería</td><td>1</td><td>₡1&nbsp;500</td><td>₡1&nbsp;500</td></tr>
+<tr><th scope="row">PED-108</th><td>café negro</td><td>3</td><td>₡950</td><td>₡2&nbsp;850</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Prueben dos registros.</strong> Agreguen <code>PED-309; TÉ FRÍO / 2 uds × ₡1.050</code> y <code>PED-310 | Café / 1 ud x ₡12.50</code> al vector inicial. Corran los bloques de nuevo y expliquen cuál entra a la tabla de pedidos válidos y por qué.</p>
+<p><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">Referencia de separación con tidyr</a> · <a href="https://stringr.tidyverse.org/articles/regular-expressions.html">Guía de expresiones regulares de stringr</a>.</p>
+</section>
 </section>
 
 <section id="fechas-y-horas" class="level2">
@@ -531,22 +614,26 @@ print(tidyr::gather(
 </section>
 <section id="separar-y-unir-columnas" class="level3">
 <h3 class="anchored" data-anchor-id="separar-y-unir-columnas">Separar y unir columnas</h3>
-<p><code>separate()</code> divide los valores de una columna en varias partes sin cambiar el número de filas. Para código nuevo, <code>separate_wider_delim()</code> permite indicar el delimitador de forma explícita. <code>unite()</code> realiza la operación inversa cuando las partes se pueden recombinar con el mismo separador.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">rutas &lt;- data.frame(codigo = c(&quot;AA-JFK&quot;, &quot;DL-LGA&quot;))
+<p>Una exportación de vuelos usa <code>AA : JFK</code> en unas filas y <code>dl–lga</code> en otras. Normalicen las mayúsculas y usen el patrón <code>[:–-]</code> para reconocer los dos puntos, la raya o el guion. Al dejar un separador común, <code>separate_wider_delim()</code> puede dividir el código en <code>carrier</code> y <code>origin</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">rutas &lt;- data.frame(codigo_original = c(&quot; AA : JFK &quot;, &quot;dl–lga&quot;))
 
-# En scripts anteriores
-separadas &lt;- tidyr::separate(
-  rutas, codigo, into = c(&quot;carrier&quot;, &quot;origin&quot;), sep = &quot;-&quot;
+normalizadas &lt;- rutas |&gt;
+  dplyr::mutate(
+    codigo = stringr::str_trim(stringr::str_to_upper(codigo_original)),
+    codigo = stringr::str_replace(codigo, &quot;\\s*[:–-]\\s*&quot;, &quot;-&quot;)
+  )
+
+separadas &lt;- tidyr::separate_wider_delim(
+  normalizadas, codigo, delim = &quot;-&quot;, names = c(&quot;carrier&quot;, &quot;origin&quot;)
 )
+separadas
 
-# Para código nuevo
-tidyr::separate_wider_delim(
-  rutas, codigo, delim = &quot;-&quot;, names = c(&quot;carrier&quot;, &quot;origin&quot;)
-)
-
-# Una etiqueta por fila
 tidyr::unite(separadas, codigo, carrier, origin, sep = &quot;-&quot;)</code></pre></div><button type="button" class="code-copy-button" aria-label="Copiar al portapapeles" title="Copiar al portapapeles"><i class="bi"></i></button></div>
-<p>La primera ruta se divide en <code>AA</code> y <code>JFK</code>. Al reunir ambas columnas con un guion, se recupera <code>AA-JFK</code>. <a href="https://tidyr.tidyverse.org/reference/separate.html">Referencia de separación</a> · <a href="https://tidyr.tidyverse.org/reference/unite.html">Referencia de unión</a>.</p>
+<p><code>unite()</code> vuelve a formar <code>AA-JFK</code> y <code>DL-LGA</code>. El código original permite comprobar qué se corrigió. En scripts anteriores, pueden encontrar estas mismas columnas separadas con <code>separate()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode"><pre class="sourceCode r code-with-copy"><code class="sourceCode r">tidyr::separate(
+  normalizadas, codigo, into = c(&quot;carrier&quot;, &quot;origin&quot;), sep = &quot;-&quot;
+)</code></pre></div><button type="button" class="code-copy-button" aria-label="Copiar al portapapeles" title="Copiar al portapapeles"><i class="bi"></i></button></div>
+<p>Si la estructura incluye piezas distintas además del separador, usen un patrón por parte, como en el <a href="#separar-pedidos-con-expresiones-regulares">ejemplo de los recibos</a>. <a href="https://tidyr.tidyverse.org/reference/separate.html">Referencia de separación</a> · <a href="https://tidyr.tidyverse.org/reference/unite.html">Referencia de unión</a>.</p>
 </section>
 <section id="unir-texto-con-collapse" class="level3">
 <h3 class="anchored" data-anchor-id="unir-texto-con-collapse">Unir valores de texto con <code>paste(..., collapse = ...)</code></h3>
@@ -585,7 +672,7 @@ print(texto)</code></pre></div><button type="button" title="Copiar al portapapel
 <li>Antes de correr el código, predigan cuántas filas quedarán al resumir por <code>origin</code> solamente. Calculen el conteo y el promedio de cada aeropuerto.</li>
 <li>En <code>vuelos_ejemplo</code>, cambien el último <code>10</code> por <code>NA</code>. Repitan el resumen con los datos válidos y luego el paso a formato ancho. Expliquen qué aparece en la celda de DL y LGA y por qué.</li>
 <li>Vuelvan a la tabla <code>ancho</code> original. Usen <code>pivot_longer()</code> para pasar solo <code>JFK</code> al formato largo. ¿Cuántas filas obtienen y qué pasa con la columna <code>LGA</code>?</li>
-<li>Agreguen <code>UA-EWR</code> a <code>rutas</code>. Comprueben que pueden separar y recuperar el código y que la tabla conserva el mismo número de filas.</li>
+<li>Agreguen <code>UA-EWR</code> a <code>codigo_original</code> en la tabla <code>rutas</code>. Comprueben que pueden separar y recuperar el código y que la tabla conserva el mismo número de filas.</li>
 <li><strong>Para practicar después de clase.</strong> Apliquen el flujo a <code>nycflights13::flights</code>. Filtren JFK y LGA, excluyan los atrasos ausentes y calculen el conteo y el promedio por aerolínea y aeropuerto. Hagan una tabla ancha de promedios y nombren una aerolínea que puedan comparar entre ambos aeropuertos. Incluyan los conteos al interpretar sus promedios.</li>
 </ol>
 <details>
