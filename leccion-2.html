@@ -177,7 +177,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#saquemos-el-atraso-promedio-por-aerolínea" id="toc-saquemos-el-atraso-promedio-por-aerolínea" class="nav-link" data-scroll-target="#saquemos-el-atraso-promedio-por-aerolínea">Atrasos de vuelos por aerolínea</a></li>
   <li><a href="#limpieza-de-texto" id="toc-limpieza-de-texto" class="nav-link" data-scroll-target="#limpieza-de-texto">Limpieza de texto</a></li>
   <li><a href="#fechas-y-horas" id="toc-fechas-y-horas" class="nav-link" data-scroll-target="#fechas-y-horas">Fechas y horas</a></li>
-  <li><a href="#practica-resumir-y-reorganizar" id="toc-practica-resumir-y-reorganizar" class="nav-link" data-scroll-target="#practica-resumir-y-reorganizar">Práctica guiada de reorganización de tablas</a></li>
+  <li><a href="#practica-resumir-y-reorganizar" id="toc-practica-resumir-y-reorganizar" class="nav-link" data-scroll-target="#practica-resumir-y-reorganizar">Reorganización de tablas</a></li>
   <li><a href="#esperas-en-el-festival" id="toc-esperas-en-el-festival" class="nav-link" data-scroll-target="#esperas-en-el-festival">Esperas en el festival</a></li>
   <li><a href="#clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos" id="toc-clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos" class="nav-link" data-scroll-target="#clase-5-práctica-de-10-minutos.-qué-cambia-al-incluir-exactamente-15-minutos">Práctica de 10 minutos con el umbral de 15 minutos</a></li>
   <li><a href="#filtros-antes-y-despues" id="toc-filtros-antes-y-despues" class="nav-link" data-scroll-target="#filtros-antes-y-despues">Filtros antes y después de resumir</a></li>
@@ -432,7 +432,7 @@ lubridate::wday(pedido, week_start = 1)  # 6, sábado</code></pre></div><button 
 </section>
 
 <section id="practica-resumir-y-reorganizar" class="level2">
-<h2 class="anchored" data-anchor-id="practica-resumir-y-reorganizar">Práctica guiada de reorganización de tablas</h2>
+<h2 class="anchored" data-anchor-id="practica-resumir-y-reorganizar">Reorganización de tablas</h2>
 <p><strong>Del minuto 80 al 105.</strong> Partan del resumen de atrasos por aerolínea y aeropuerto. Pónganlo en formato ancho para comparar aeropuertos y vuelvan a formato largo para filtrar o agrupar.</p>
 <p>Una fila puede representar un vuelo, el promedio de una aerolínea o el promedio de una aerolínea en un aeropuerto. Antes de elegir una función, decidan qué representará una fila de la tabla final.</p>
 <p>Usen estos seis vuelos ficticios para poder comprobar los resultados a mano. Corran los bloques en orden. Si les falta algún paquete, instálenlo una sola vez con <code>install.packages(c("dplyr", "tidyr", "collapse"))</code>.</p>
@@ -667,7 +667,7 @@ print(texto)</code></pre></div><button type="button" title="Copiar al portapapel
 <p>La salida final es <code>"AA-JFK, AA-LGA, DL-JFK, DL-LGA"</code>. Esto sirve para escribir una lista de grupos en un reporte.</p>
 </section>
 <section id="ejercicios-resumir-y-reorganizar" class="level3">
-<h3 class="anchored" data-anchor-id="ejercicios-resumir-y-reorganizar">Ejercicios de práctica</h3>
+<h3 class="anchored" data-anchor-id="ejercicios-resumir-y-reorganizar">Ejercicios de reorganización</h3>
 <ol type="1">
 <li>Antes de correr el código, predigan cuántas filas quedarán al resumir por <code>origin</code> solamente. Calculen el conteo y el promedio de cada aeropuerto.</li>
 <li>En <code>vuelos_ejemplo</code>, cambien el último <code>10</code> por <code>NA</code>. Repitan el resumen con los datos válidos y luego el paso a formato ancho. Expliquen qué aparece en la celda de DL y LGA y por qué.</li>
